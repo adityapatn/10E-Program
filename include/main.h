@@ -79,3 +79,4 @@ void opcontrol(void);
 
 #endif  // _PROS_MAIN_H_
 
+pros::Controller controller;
