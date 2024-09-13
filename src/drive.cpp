@@ -1,4 +1,5 @@
 #include "main.h"
+#include "math.h"
 
 signed char R1port = 1;
 signed char R2port = -2;
@@ -8,9 +9,9 @@ signed char L1port = -4;
 signed char L2port = 5;
 signed char L3port = -6;
 
-float track_width = 1;
-float wheelbase = 1;
-float wheeldiameter = 3.25;
+float wheelTravel = 3.25 * M_PI;
+float trackWidth = 13.685;
+float wheelBase = 10.5;
 
 pros::Motor R1 (R1port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor R2 (R2port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
