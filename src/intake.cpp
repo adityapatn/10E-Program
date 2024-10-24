@@ -1,6 +1,7 @@
 #include "main.h"
 
 pros::Motor I1 (20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Rotation rotation_sensor(1);
 
 void run_intake() {
     if (controller.get_digital(DIGITAL_A)) {

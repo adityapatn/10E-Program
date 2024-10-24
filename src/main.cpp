@@ -1,7 +1,8 @@
 #include "main.h"
 #include "drive.h"
-
-//Ihita was here
+#include "intake.h"
+#include "lemlib/api.hpp" // IWYU pragma: keep
+//the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 
 /**
  * A callback function for LLEMU's center button.
@@ -28,9 +29,11 @@ void on_center_button() {
 void initialize() {
 	pros::lcd::initialize();
 	pros::lcd::set_text(1, "No hablo frencho :( ");
-
+    pros::lcd::print(1, "Rotation Sensor: %i", rotation_sensor.get_position());
 	pros::lcd::register_btn1_cb(on_center_button);
 }
+
+pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -78,8 +81,8 @@ void autonomous() {}
  * operator control task will be stopped. Re-enabling the robot will restart the
  * task, not resume it from where it left off.
  */
+
 void opcontrol() {
-	pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 	while (true) {
 		pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
