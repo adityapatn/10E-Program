@@ -4,7 +4,6 @@
       "name": "PROS Project",
       "includePath": [
         "${workspaceFolder}/**",
-        "/Users/aditya/Documents/_Personal/Robotics/10E-Program/include",
         "c:\\Ihita\\Programs\\10E-Program\\include"
       ],
       "defines": [
