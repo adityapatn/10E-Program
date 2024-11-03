@@ -33,11 +33,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/main.cpp.o",
-            "src\\main.cpp"
+            "bin/drive.cpp.o",
+            "src\\drive.cpp"
         ],
         "directory": "C:\\Ihita\\Programs\\10E-Program",
-        "file": "src\\main.cpp"
+        "file": "src\\drive.cpp"
     },
     {
         "arguments": [
@@ -73,11 +73,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/drive.cpp.o",
-            "src\\drive.cpp"
+            "bin/intake.cpp.o",
+            "src\\intake.cpp"
         ],
         "directory": "C:\\Ihita\\Programs\\10E-Program",
-        "file": "src\\drive.cpp"
+        "file": "src\\intake.cpp"
     },
     {
         "arguments": [
@@ -153,10 +153,10 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/intake.cpp.o",
-            "src\\intake.cpp"
+            "bin/main.cpp.o",
+            "src\\main.cpp"
         ],
         "directory": "C:\\Ihita\\Programs\\10E-Program",
-        "file": "src\\intake.cpp"
+        "file": "src\\main.cpp"
     }
 ]
