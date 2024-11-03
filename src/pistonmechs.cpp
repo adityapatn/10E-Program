@@ -1,14 +1,14 @@
 #include "main.h"
 #include "pros/adi.hpp"
 
-pros::ADIDigitalOut goalholder ('A');
-pros::ADIDigitalIn goalholderout ('A');
-pros::ADIDigitalOut goalflipper ('B');
+pros::ADIDigitalOut mogo ('A');
+pros::ADIDigitalIn mogoout ('A');
+pros::ADIDigitalOut Diddy ('B');
 
 void toggleHolder() {
-    if (goalholderout.get_value()) { 
-        goalholder.set_value(false);
+    if (mogoout.get_value()) { 
+        mogo.set_value(false);
     } else {
-        goalholder.set_value(true);
+        mogo.set_value(true);
     }   
 }
