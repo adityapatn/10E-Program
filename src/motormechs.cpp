@@ -1,0 +1,26 @@
+#include "main.h"
+
+pros::Motor I1 (20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Rotation rotation_sensor(1);
+
+pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
+
+void run_intake() {
+	if (controller.get_digital(DIGITAL_A)) {
+		I1.move_velocity(300); // This is 100 because it's a 100rpm motor
+	}
+	else if (controller.get_digital(DIGITAL_B)) {
+		I1.move_velocity(-150);
+	}
+	else {
+		I1.move_velocity(0);
+	}
+}
+
+void run_descore() {
+	D1.move_absolute(1000, 100);
+}
+
+void reset_descore() {
+	D1.move_absolute(0, 100);
+}

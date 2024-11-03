@@ -1,5 +1,9 @@
 #include "main.h"
 
+void autonSelector() {
+    
+}
+
 void auton1() {
 
 }
