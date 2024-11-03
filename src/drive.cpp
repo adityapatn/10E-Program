@@ -3,13 +3,13 @@
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "lemlib/chassis/chassis.hpp"
 
-signed char R1port = -20;
-signed char R2port = -17;
-signed char R3port = -12;
+signed char R1port = 20;
+signed char R2port = 17;
+signed char R3port = 1;
 
-signed char L1port = 10;
-signed char L2port = 8;
-signed char L3port = 1;
+signed char L1port = -10;
+signed char L2port = -8;
+signed char L3port = -1;
 
 float wheelDiameter = lemlib::Omniwheel::NEW_275;
 float wheelTravel = M_PI;

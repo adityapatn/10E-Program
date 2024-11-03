@@ -1,14 +1,28 @@
 #include "main.h"
 #include "pros/adi.hpp"
 
-pros::ADIDigitalOut goalholder ('A');
-pros::ADIDigitalIn goalholderout ('A');
-pros::ADIDigitalOut goalflipper ('B');
+char goalHolderPort = 'a';
+char goalFlipperPort = 'b';
+
+pros::ADIDigitalOut goalHolder (goalHolderPort);
+pros::ADIDigitalIn goalHolderOut (goalHolderPort);
+pros::ADIDigitalOut goalFlipper (goalFlipperPort);
+pros::ADIDigitalOut goalFlipperOut (goalFlipperPort);
 
 void toggleHolder() {
-    if (goalholderout.get_value()) { 
-        goalholder.set_value(false);
+    if (goalHolderOut.get_value()) { 
+        goalHolder.set_value(false);
     } else {
-        goalholder.set_value(true);
+        goalHolder.set_value(true);
     }   
+}
+
+void toggle(char port) {
+    pros::ADIDigitalOut toggleOut (port);
+    pros::ADIDigitalIn toggleIn (port);
+    if (toggleIn.get_value()) {
+        toggleOut.set_value(false);
+    } else {
+        toggleOut.set_value(true);
+    }
 }
