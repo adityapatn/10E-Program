@@ -81,20 +81,20 @@ lemlib::Chassis chassis(drivetrain,
                         &throttle_curve, 
                         &steer_curve
 );
+
 void arcade() {
-    int lpos = controller.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
+    /*int lpos = controller.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
 	int rpos = controller.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
 	left_motors.move(lpos - rpos);
-	right_motors.move(lpos + rpos);
+	right_motors.move(lpos + rpos);*/
 
 	//lemlib's built in arcade function
-	/*
 
 	int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 	int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-	chassis.arcade(lpos, // throttle
-					rpos, // steer
-					false, // enable drive curves
+	chassis.arcade(leftY, // throttle
+					rightX, // steer
+					true, // enable drive curves
 					0.75 // slightly prioritize steering
-	);*/
+	);
 }

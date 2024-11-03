@@ -1,6 +1,6 @@
 #include "main.h"
 #include "drive.h"
-#include "intake.h"
+#include "motormechs.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 //the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 
@@ -85,9 +85,7 @@ void autonomous() {}
 void opcontrol() {
 
 	while (true) {
-		//pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2,
-		//                 (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1,
-		//                 (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
+		pros::lcd::print(0, "%d %d %d", (pros::lcd::read_buttons() & LCD_BTN_LEFT) >> 2, (pros::lcd::read_buttons() & LCD_BTN_CENTER) >> 1, (pros::lcd::read_buttons() & LCD_BTN_RIGHT) >> 0);  // Prints status of the emulated screen LCDs
 
 		arcade(); //calls arcade function in drive.cpp which uses arcade control scheme for robot
 
