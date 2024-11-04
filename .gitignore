@@ -36,4 +36,9 @@
 bin/
 .cache/
 .d/
+<<<<<<< HEAD
 compile_commands.json
+=======
+compile_commands.json
+.gitignore
+>>>>>>> e4b9b55459d027d7453c8636e01a6cc9591f50cb

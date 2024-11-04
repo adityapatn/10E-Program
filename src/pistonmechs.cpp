@@ -18,11 +18,13 @@ void toggleHolder() {
 }
 
 void toggle(char port) {
-    pros::ADIDigitalOut toggleOut (port);
-    pros::ADIDigitalIn toggleIn (port);
-    if (toggleIn.get_value()) {
-        toggleOut.set_value(false);
-    } else {
-        toggleOut.set_value(true);
+    if (controller.get_digital_new_press(DIGITAL_A)) {
+        pros::ADIDigitalOut toggleOut (port);
+        pros::ADIDigitalIn toggleIn (port);
+        if (toggleIn.get_value()) {
+            toggleOut.set_value(false);
+        } else {
+            toggleOut.set_value(true);
+        }
     }
 }
