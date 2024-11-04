@@ -1,4 +1,5 @@
 #include "main.h"
+#include "pros/colors.hpp"
 
 void auton1() {
 
@@ -9,6 +10,15 @@ void auton2() {
 }
 
 void auton3() {
+
+}
+
+void auton_selector() {
+    bool team = false; //default team is false
+    pros::screen::set_pen(pros::Color::red); //
+    pros::screen::draw_rect(50,50,200,200); //
+    pros::screen_touch_status_s_t status; // declare type of status
+    status = pros::screen::touch_status(); //changing status based on what is touched
 
 }
 
