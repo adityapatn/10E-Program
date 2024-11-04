@@ -5,7 +5,9 @@
 
 signed char R1port = 20;
 signed char R2port = 17;
-signed char R3port = 1;
+signed char R3port = 12;
+
+//correct ports as of 11/3/24
 
 signed char L1port = -10;
 signed char L2port = -8;

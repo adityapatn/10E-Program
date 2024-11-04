@@ -1,15 +1,15 @@
 #include "main.h"
 
-pros::Motor I1 (20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor I1 (18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Rotation rotation_sensor (1);
 
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
 void run_intake() {
-	if (controller.get_digital(DIGITAL_A)) {
+	if (controller.get_digital(DIGITAL_UP)) {
 		I1.move_velocity(200); // This is 200 because it's a 200rpm motor
 	}
-	else if (controller.get_digital(DIGITAL_B)) {
+	else if (controller.get_digital(DIGITAL_DOWN)) {
 		I1.move_velocity(-150);
 	}
 	else {
