@@ -1,7 +1,7 @@
 #include "main.h"
 
 pros::Motor I1 (20, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Rotation rotation_sensor(1);
+pros::Rotation rotation_sensor (1);
 
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
