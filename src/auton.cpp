@@ -19,7 +19,6 @@ void auton_selector() {
     pros::screen::draw_rect(50,50,200,200); //
     pros::screen_touch_status_s_t status; // declare type of status
     status = pros::screen::touch_status(); //changing status based on what is touched
-
 }
 
 //lemlib implementation of pure pursuit
