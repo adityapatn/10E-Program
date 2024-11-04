@@ -14,11 +14,18 @@ void auton3() {
 }
 
 void auton_selector() {
-    bool team = false; //default team is false
-    pros::screen::set_pen(pros::Color::red); //
-    pros::screen::draw_rect(50,50,200,200); //
-    pros::screen_touch_status_s_t status; // declare type of status
+    //button drawn on screen to select team
+    bool team = true; //default team is true
+    pros::screen::set_pen(pros::Color::red); //pen set to color red
+    pros::screen::draw_rect(50,50,200,200); //draws rectangle on the screen
+    pros::screen_touch_status_s_t status; //declare type of variable status
     status = pros::screen::touch_status(); //changing status based on what is touched
+    int touchX = status.x; //the x value of touch on screen is contained in touchX
+    int touchY = status.y; //the y value of touch on screen is contained in touchY
+    if ((touchX >= 50 && touchX <= 250) && (touchY >= 50 && touchY <= 250)) { //if touch is inside rectangle
+        team = false; //default team goes from true to false
+    }
+
 }
 
 //lemlib implementation of pure pursuit
