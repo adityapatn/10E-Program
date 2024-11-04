@@ -36,3 +36,4 @@
 bin/
 .cache/
 .d/
+compile_commands.json
