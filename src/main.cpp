@@ -1,6 +1,7 @@
 #include "main.h"
 #include "drive.h"
 #include "motormechs.h"
+#include "pistonmechs.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 //the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 
@@ -73,6 +74,10 @@ void opcontrol() {
 
 	while (true) {
 		arcade(); //calls arcade function in drive.cpp which uses arcade control scheme for robot
+		run_intake();
+		toggleFlipper();
+		toggleHolder();
+		toggleArm();
 
 		pros::delay(20); // Run for 20 ms then update
 	}
