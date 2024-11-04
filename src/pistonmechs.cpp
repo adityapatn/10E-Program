@@ -1,6 +1,5 @@
 #include "main.h"
 #include "pros/adi.hpp"
-#include <pros/adi.hpp>
 
 pros::adi::Pneumatics goalHolder ('a', false);
 pros::adi::Pneumatics goalFlipper ('b', false);
