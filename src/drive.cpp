@@ -7,11 +7,11 @@ signed char R1port = 20;
 signed char R2port = 17;
 signed char R3port = 12;
 
-//correct ports as of 11/3/24
-
 signed char L1port = -10;
 signed char L2port = -8;
 signed char L3port = -1;
+
+//correct ports as of 11/3/24
 
 float wheelDiameter = lemlib::Omniwheel::NEW_275;
 float wheelTravel = M_PI;
@@ -57,7 +57,7 @@ lemlib::ControllerSettings angular_controller (2, // proportional gain (kP)
                                               0 // maximum acceleration (slew)
 );
 
-lemlib::OdomSensors sensors(nullptr, // vertical tracking wheel
+lemlib::OdomSensors sensors(nullptr, // no vertical tracking wheel, set to nullptr
 							nullptr, // no second vertical tracking wheel, set to nullptr
 							nullptr, // no horizontal tracking wheels, set to nullptr
 							nullptr, // no second horizontal tracking wheel, set to nullptr
@@ -76,21 +76,9 @@ lemlib::ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
 );
 
 // create the chassis
-lemlib::Chassis chassis(drivetrain,
-                        lateral_controller,
-                        angular_controller,
-                        sensors,
-                        &throttle_curve, 
-                        &steer_curve
-);
+lemlib::Chassis chassis (drivetrain, lateral_controller, angular_controller, sensors, &throttle_curve, &steer_curve);
 
 void arcade() {
-    /*int lpos = controller.get_analog(ANALOG_LEFT_Y);    // Gets amount forward/backward from left joystick
-	int rpos = controller.get_analog(ANALOG_RIGHT_X);  // Gets the turn left/right from right joystick
-	left_motors.move(lpos - rpos);
-	right_motors.move(lpos + rpos);*/
-
-	//lemlib's built in arcade function
 
 	int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 	int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);

@@ -2,7 +2,7 @@
 #include "pros/colors.hpp"
 
 void auton1() {
-
+    
 }
 
 void auton2() {
