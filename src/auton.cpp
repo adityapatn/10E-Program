@@ -1,8 +1,12 @@
 #include "main.h"
 #include "pros/colors.hpp"
+#include "lemlib/util.hpp"
+#include "drive.h"
+
+lemlib::Pose start(0, 0, 0);
 
 void auton1() {
-    
+
 }
 
 void auton2() {
