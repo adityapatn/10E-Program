@@ -6,7 +6,7 @@
 lemlib::Pose start(0, 0, 0);
 
 void auton1() {
-
+    chassis.setPose(start);
 }
 
 void auton2() {

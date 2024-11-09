@@ -3,25 +3,24 @@
 #include "motormechs.h"
 #include "pistonmechs.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
+#include "lemlib/util.hpp"
 //the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 
+extern lemlib::Chassis chassis;
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {
-	chassis.calibrate();
+	//chassis.calibrate();
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 //runs when the robot is disabled by the field or competition switch
-
 void disabled() {}
 
 //runs after initialize() and before autonomous() when connected to field or competition switch
-
 void competition_initialize() {}
 
 //runs autonomous in its own task, restarts if robot is re-enabled
-
 void autonomous() {}
 
 //runs operator control, restarts if robot is re-enabled
