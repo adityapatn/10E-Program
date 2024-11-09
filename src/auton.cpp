@@ -7,17 +7,19 @@ lemlib::Pose start(0, 0, 0);
 
 void auton1() {
     chassis.setPose(start);
+    chassis.moveToPose(0, 10, 0, 40000);
 }
 
 void auton2() {
-
+    chassis.setPose(start);
+    chassis.moveToPose(0, 0, 45, 40000);
 }
 
 void auton3() {
 
 }
 
-void auton_selector() {
+void autonSelector() {
     //button drawn on screen to select team
     bool team = true; //default team is true
     pros::screen::set_pen(pros::Color::red); //pen set to color red

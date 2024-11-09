@@ -1,15 +1,15 @@
 #include "main.h"
 #include "drive.h"
+#include "auton.h"
 #include "motormechs.h"
 #include "pistonmechs.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 #include "lemlib/util.hpp"
 //the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 
-extern lemlib::Chassis chassis;
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {
-	//chassis.calibrate();
+	chassis.calibrate();
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
@@ -24,9 +24,10 @@ void competition_initialize() {}
 void autonomous() {}
 
 //runs operator control, restarts if robot is re-enabled
-
 void opcontrol() {
-	while (true) {
+	auton1();
+
+	/*while (true) {
 		arcade();
 		run_intake();
 		toggleFlipper();
@@ -34,5 +35,5 @@ void opcontrol() {
 		toggleArm();
 
 		pros::delay(20); // Run for 20 ms then update
-	}
+	}*/
 }
