@@ -18,9 +18,9 @@ void run_intake() {
 }
 
 void run_descore() {
-	D1.move_absolute(1000, 100);
+	D1.move_velocity(50);
 }
 
 void reset_descore() {
-	D1.move_absolute(0, 100);
+	D1.move_velocity(-50);
 }

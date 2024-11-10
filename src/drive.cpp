@@ -36,13 +36,13 @@ pros::IMU imu (10);
 // lateral PID controller
 lemlib::ControllerSettings lateral_controller (10, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              3, // derivative gain (kD)
-                                              3, // anti windup
-                                              1, // small error range, in inches
-                                              100, // small error range timeout, in milliseconds
-                                              3, // large error range, in inches
-                                              500, // large error range timeout, in milliseconds
-                                              20 // maximum acceleration (slew)
+                                              10, // derivative gain (kD)
+                                              0, // anti windup
+                                              0, // small error range, in inches
+                                              0, // small error range timeout, in milliseconds
+                                              0, // large error range, in inches
+                                              0, // large error range timeout, in milliseconds
+                                              0 // maximum acceleration (slew)
 );
 
 // angular PID controller
@@ -64,13 +64,13 @@ lemlib::OdomSensors sensors(nullptr, // no vertical tracking wheel, set to nullp
 							&imu); // IMU
 
 // input curve for throttle input during driver control
-lemlib::ExpoDriveCurve throttle_curve(3, // joystick deadband out of 127
+lemlib::ExpoDriveCurve throttle_curve(7, // joystick deadband out of 127
                                      10, // minimum power output needed for drivetrain to move, out of 127
                                      1.019 // expo curve gain
 );
 
 // input curve for steer input during driver control
-lemlib::ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
+lemlib::ExpoDriveCurve steer_curve(7, // joystick deadband out of 127
                                   10, // minimum power output needed for drivetrain to move, out of 127
                                   1.019 // expo curve gain
 );
