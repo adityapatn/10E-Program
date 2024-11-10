@@ -25,9 +25,9 @@ void autonomous() {}
 
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
-	auton1();
+	//auton1();
 
-	/*while (true) {
+	while (true) {
 		arcade();
 		run_intake();
 		toggleFlipper();
@@ -35,5 +35,5 @@ void opcontrol() {
 		toggleArm();
 
 		pros::delay(20); // Run for 20 ms then update
-	}*/
+	}
 }
