@@ -21,7 +21,7 @@ void auton3() {
 
 void autonSelector() {
     //button drawn on screen to select team
-    bool team = true; //default team is true
+    int team = 1; //default team is 1
     pros::screen::set_pen(pros::Color::red); //pen set to color red
     pros::screen::draw_rect(50,50,200,200); //draws rectangle on the screen
     pros::screen_touch_status_s_t status; //declare type of variable status
@@ -29,9 +29,9 @@ void autonSelector() {
     int touchX = status.x; //the x value of touch on screen is contained in touchX
     int touchY = status.y; //the y value of touch on screen is contained in touchY
     if ((touchX >= 50 && touchX <= 250) && (touchY >= 50 && touchY <= 250)) { //if touch is inside rectangle
-        team = false; //default team goes from true to false
+        team = -1; //default team goes from 1 to -1
     }
-
+    //we can multiply turn angle by team to change the direction our robot goes
 }
 
 //lemlib implementation of pure pursuit
