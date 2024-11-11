@@ -30,7 +30,7 @@ pros::Motor L3 (L3port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degree
 pros::MotorGroup right_motors ({R1port, R2port, R3port}); // Creates a motor group that takes R1-3ports as parameters
 pros::MotorGroup left_motors ({L1port, L2port, L3port});  // Creates a motor group that takes L1-3ports as parameters
 
-lemlib::Drivetrain drivetrain (&left_motors, &right_motors, trackWidth, wheelDiameter, driveSpeed, 2);
+lemlib::Drivetrain drivetrain (&left_motors, &right_motors, 10.5, lemlib::Omniwheel::NEW_325, 450, 2);
 pros::IMU imu (10);
 
 // lateral PID controller
