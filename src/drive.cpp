@@ -30,8 +30,9 @@ pros::Motor L3 (L3port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degree
 pros::MotorGroup right_motors ({R1port, R2port, R3port}); // Creates a motor group that takes R1-3ports as parameters
 pros::MotorGroup left_motors ({L1port, L2port, L3port});  // Creates a motor group that takes L1-3ports as parameters
 
-lemlib::Drivetrain drivetrain (&left_motors, &right_motors, trackWidth, wheelDiameter, driveSpeed, 2);
+lemlib::Drivetrain drivetrain  (&left_motors,&right_motors, 11.5, lemlib::Omniwheel::NEW_325, 450,2);
 pros::IMU imu (10);
+
 
 // lateral PID controller
 lemlib::ControllerSettings lateral_controller (18, // proportional gain (kP)
@@ -46,14 +47,14 @@ lemlib::ControllerSettings lateral_controller (18, // proportional gain (kP)
 );
 
 // angular PID controller
-lemlib::ControllerSettings angular_controller (0, // proportional gain (kP) 2
+lemlib::ControllerSettings angular_controller (2, // proportional gain (kP) 2
                                               0, // integral gain (kI)
-                                              0, // derivative gain (kD) 10
-                                              0, // anti windup 3
-                                              0, // small error range, in degrees 1 
-                                              0, // small error range timeout, in milliseconds 100
-                                              0, // large error range, in degrees 3 
-                                              0, // large error range timeout, in milliseconds 500
+                                              10, // derivative gain (kD) 10
+                                              3, // anti windup 3
+                                              1, // small error range, in degrees 1 
+                                              100, // small error range timeout, in milliseconds 100
+                                              3, // large error range, in degrees 3 
+                                              500, // large error range timeout, in milliseconds 500
                                               0 // maximum acceleration (slew) 
 );
 
