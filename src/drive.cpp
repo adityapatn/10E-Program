@@ -34,9 +34,9 @@ lemlib::Drivetrain drivetrain (&left_motors, &right_motors, trackWidth, wheelDia
 pros::IMU imu (10);
 
 // lateral PID controller
-lemlib::ControllerSettings lateral_controller (15, // proportional gain (kP)
+lemlib::ControllerSettings lateral_controller (18, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              2200, // derivative gain (kD) The 
+                                              3, // derivative gain (kD) The 
                                               3, // anti windup
                                               1, // small error range, in inches
                                               100, // small error range timeout, in milliseconds
