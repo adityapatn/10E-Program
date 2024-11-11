@@ -7,15 +7,11 @@ lemlib::Pose start(0, 0, 0);
 
 void auton1() {
     chassis.setPose(start);
-<<<<<<< HEAD
     chassis.turnToHeading(
-        180, 
+        90, 
         40000   
         /*, {.minSpeed = 20}*/);
-=======
-    chassis.turnToHeading(90, 40000/*, {.minSpeed = 20}*/);
-    
->>>>>>> 23966fb9965d72d4ac41415d1e42c926eb23fdd4
+        
 }
 
 void auton2() {
