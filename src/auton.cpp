@@ -9,6 +9,16 @@ lemlib::Pose start(0, 0, 0);
 
 void auton1() {
     chassis.setPose(start);
+<<<<<<< HEAD
+    //chassis.moveToPoint(-168.468,62.556,4000);
+    //
+    chassis.turnToHeading(
+        90, 
+        40000   
+        /*, {.minSpeed = 20}*/);
+        
+}
+=======
     chassis.moveToPoint(
         0,
         27,
@@ -16,6 +26,7 @@ void auton1() {
         {.forwards = false},
         true
     );
+<<<<<<< HEAD
     pros::delay(6500);
 
     // MOGO CLAMPS
@@ -54,6 +65,10 @@ void auton1() {
      //   270,
      //   3000
     //);
+=======
+    goalHolder.toggle();
+>>>>>>> 0ced90108bfaf5404325794082f9ebe1d619a361
+>>>>>>> 8e88bdeb3a6582b0593d385148814a7b88f83613
 
     //goalHolder.toggle();
     
