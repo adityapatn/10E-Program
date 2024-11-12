@@ -8,5 +8,4 @@ The programmers on our team include Aditya Patnaik, Advay Midha, and Ihita Gupta
 
 "*No hablo frencho.*" -Siddharth Das
 
-PID : kP range (2000,3000) was found successfully making our bot go straight. When our bot stops, It turns slightly 
- 
+PID : kP range (2000,3000) was found successfully making our bot go straight. When our bot stops, It turns slightly

@@ -5,7 +5,7 @@ pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
 pros::Rotation rotation_sensor (1);
 
-void run_intake() {
+void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
 		I1.move_velocity(200); // This is 200 because it's a 200rpm motor, but it wasn't. Advay is blind
 	}
@@ -17,10 +17,12 @@ void run_intake() {
 	}
 }
 
-void run_descore() {
+//RunDescore and ResetDescore are never called, so it won't do anything unless we add a button check or run them in auton.
+
+void runDescore() {
 	D1.move_velocity(50);
 }
 
-void reset_descore() {
+void resetDescore() {
 	D1.move_velocity(-50);
 }

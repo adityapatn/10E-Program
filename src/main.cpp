@@ -29,7 +29,7 @@ void opcontrol() {
 
 	while (true) {
 		arcade();
-		run_intake();
+		runIntake();
 		toggleFlipper();
 		toggleHolder();
 		toggleArm();
