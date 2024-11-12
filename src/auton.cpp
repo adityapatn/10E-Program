@@ -2,8 +2,6 @@
 #include "pros/colors.hpp"
 #include "lemlib/util.hpp"
 #include "drive.h"
-#include "pistonmechs.h"
-#include "pistonmechs.cpp"
 #include "pros/adi.hpp"
 
 
@@ -18,7 +16,44 @@ void auton1() {
         {.forwards = false},
         true
     );
-    goalHolder.toggle();
+    pros::delay(6500);
+
+    // MOGO CLAMPS
+    // Intake running for 1 sec
+    chassis.turnToHeading(
+        110,
+        1000
+    );
+    chassis.moveToPoint(
+        25,
+        29.5,
+        2000
+    );
+    chassis.moveToPose(
+        25,
+        29.5,
+        10,
+        1000
+    );
+    chassis.moveToPoint(
+        25,
+        30.5,
+        2000
+    );
+    pros::delay(6500);
+    //Itake should run for 3-5 Seconds
+    chassis.moveToPose(
+        25,
+        29.5,
+        260,
+        2000
+    );
+    //chassis.moveToPose(
+     //   24,
+     //   32,
+     //   270,
+     //   3000
+    //);
 
     //goalHolder.toggle();
     
