@@ -9,7 +9,7 @@
 
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {
-	chassis.calibrate();
+	chassis.calibrate(true);
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);

@@ -13,7 +13,7 @@ signed char L3port = -1;
 
 //correct ports as of 11/3/24
 
-float wheelDiameter = lemlib::Omniwheel::NEW_275;
+float wheelDiameter = lemlib::Omniwheel::NEW_325;
 float wheelTravel = M_PI;
 float trackWidth = 13.685;
 float wheelBase = 10.5;
@@ -30,31 +30,38 @@ pros::Motor L3 (L3port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degree
 pros::MotorGroup right_motors ({R1port, R2port, R3port}); // Creates a motor group that takes R1-3ports as parameters
 pros::MotorGroup left_motors ({L1port, L2port, L3port});  // Creates a motor group that takes L1-3ports as parameters
 
-lemlib::Drivetrain drivetrain (&left_motors, &right_motors, trackWidth, wheelDiameter, driveSpeed, 2);
+lemlib::Drivetrain drivetrain(&left_motors, // left motor group
+                              &right_motors, // right motor group
+                              16, // I don't know why 18 inches works better than 14.0 inch track width
+                              lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
+                              450, // drivetrain rpm is 360
+                              2 // horizontal drift is 2 (for now)
+);
 pros::IMU imu (10);
 
+
 // lateral PID controller
-lemlib::ControllerSettings lateral_controller (10, // proportional gain (kP)
+lemlib::ControllerSettings lateral_controller (15, // proportional gain (kP) 15
                                               0, // integral gain (kI)
-                                              10, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
+                                              3, // derivative gain (kD) The 3
+                                              3, // anti windup3
+                                              1, // small error range, in inches 1
+                                              100, // small error range timeout, in milliseconds 100
+                                              3, // large error range, in inches 3 
+                                              500, // large error range timeout, in milliseconds500
                                               0 // maximum acceleration (slew)
 );
 
 // angular PID controller
-lemlib::ControllerSettings angular_controller (2, // proportional gain (kP)
+lemlib::ControllerSettings angular_controller (2, // proportional gain (kP) 2
                                               0, // integral gain (kI)
-                                              10, // derivative gain (kD)
-                                              3, // anti windup
-                                              1, // small error range, in degrees
-                                              100, // small error range timeout, in milliseconds
-                                              3, // large error range, in degrees
-                                              500, // large error range timeout, in milliseconds
-                                              0 // maximum acceleration (slew)
+                                              10, // derivative gain (kD) 10
+                                              3, // anti windup 3
+                                              1, // small error range, in degrees 1 
+                                              100, // small error range timeout, in milliseconds 100
+                                              3, // large error range, in degrees 3 
+                                              500, // large error range timeout, in milliseconds 500
+                                              0 // maximum acceleration (slew) 
 );
 
 lemlib::OdomSensors sensors(nullptr, // no vertical tracking wheel, set to nullptr

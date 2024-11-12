@@ -2,14 +2,84 @@
 #include "pros/colors.hpp"
 #include "lemlib/util.hpp"
 #include "drive.h"
+#include "pros/adi.hpp"
+
 
 lemlib::Pose start(0, 0, 0);
 
 void auton1() {
     chassis.setPose(start);
-    chassis.moveToPoint(0, 24, 40000/*, {.minSpeed = 20}*/);
+<<<<<<< HEAD
+    //chassis.moveToPoint(-168.468,62.556,4000);
+    //
+    chassis.turnToHeading(
+        90, 
+        40000   
+        /*, {.minSpeed = 20}*/);
+        
 }
+=======
+    chassis.moveToPoint(
+        0,
+        27,
+        2000,
+        {.forwards = false},
+        true
+    );
+<<<<<<< HEAD
+    pros::delay(6500);
 
+    // MOGO CLAMPS
+    // Intake running for 1 sec
+    chassis.turnToHeading(
+        110,
+        1000
+    );
+    chassis.moveToPoint(
+        25,
+        29.5,
+        2000
+    );
+    chassis.moveToPose(
+        25,
+        29.5,
+        10,
+        1000
+    );
+    chassis.moveToPoint(
+        25,
+        30.5,
+        2000
+    );
+    pros::delay(6500);
+    //Itake should run for 3-5 Seconds
+    chassis.moveToPose(
+        25,
+        29.5,
+        260,
+        2000
+    );
+    //chassis.moveToPose(
+     //   24,
+     //   32,
+     //   270,
+     //   3000
+    //);
+=======
+    goalHolder.toggle();
+>>>>>>> 0ced90108bfaf5404325794082f9ebe1d619a361
+>>>>>>> 8e88bdeb3a6582b0593d385148814a7b88f83613
+
+    //goalHolder.toggle();
+    
+    //toggler Holder S
+    // chassis.turnToPose(
+    //    90, 
+    //   40000   
+    //    /*, {.minSpeed = 20}*/
+     //   );
+
+}
 void auton2() {
     chassis.setPose(start);
     chassis.moveToPose(0, 0, 45, 40000);
