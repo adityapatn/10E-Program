@@ -2,18 +2,34 @@
 #include "pros/colors.hpp"
 #include "lemlib/util.hpp"
 #include "drive.h"
+#include "pistonmechs.h"
+#include "pistonmechs.cpp"
+#include "pros/adi.hpp"
+
 
 lemlib::Pose start(0, 0, 0);
 
 void auton1() {
     chassis.setPose(start);
-    chassis.turnToHeading(
-        90, 
-        40000   
-        /*, {.minSpeed = 20}*/);
-        
-}
+    chassis.moveToPoint(
+        0,
+        27,
+        2000,
+        {.forwards = false},
+        true
+    );
+    goalHolder.toggle();
 
+    //goalHolder.toggle();
+    
+    //toggler Holder S
+    // chassis.turnToPose(
+    //    90, 
+    //   40000   
+    //    /*, {.minSpeed = 20}*/
+     //   );
+
+}
 void auton2() {
     chassis.setPose(start);
     chassis.moveToPose(0, 0, 45, 40000);

@@ -32,7 +32,7 @@ pros::MotorGroup left_motors ({L1port, L2port, L3port});  // Creates a motor gro
 
 lemlib::Drivetrain drivetrain(&left_motors, // left motor group
                               &right_motors, // right motor group
-                              18, // 14.0 inch track width
+                              16, // I don't know why 18 inches works better than 14.0 inch track width
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
                               450, // drivetrain rpm is 360
                               2 // horizontal drift is 2 (for now)
@@ -41,14 +41,14 @@ pros::IMU imu (10);
 
 
 // lateral PID controller
-lemlib::ControllerSettings lateral_controller (18, // proportional gain (kP)
+lemlib::ControllerSettings lateral_controller (15, // proportional gain (kP) 15
                                               0, // integral gain (kI)
-                                              3, // derivative gain (kD) The 
-                                              3, // anti windup
-                                              1, // small error range, in inches
-                                              100, // small error range timeout, in milliseconds
-                                              3, // large error range, in inches
-                                              500, // large error range timeout, in milliseconds
+                                              3, // derivative gain (kD) The 3
+                                              3, // anti windup3
+                                              1, // small error range, in inches 1
+                                              100, // small error range timeout, in milliseconds 100
+                                              3, // large error range, in inches 3 
+                                              500, // large error range timeout, in milliseconds500
                                               0 // maximum acceleration (slew)
 );
 
