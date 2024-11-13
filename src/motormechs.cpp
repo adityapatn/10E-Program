@@ -3,7 +3,7 @@
 pros::Motor I1 (18, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
-pros::Rotation rotationSensor (1);
+pros::Rotation rotationSensor (9);
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
@@ -21,10 +21,19 @@ void runIntake() {
 
 void runDescore() {
 	if (controller.get_digital_new_press(DIGITAL_UP)) {
-		D1.move_absolute(100, 10);
+		while (rotationSensor.get_position() < 82000) {
+			D1.move_velocity(50);
+		}
+		D1.move_velocity(0);
 	}
-}
 
-void resetDescore() {
-	D1.move_velocity(-50);
+	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());
+	//pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
+
+	if (controller.get_digital_new_press(DIGITAL_DOWN)) {
+		while (rotationSensor.get_position() > 500) {
+			D1.move_velocity(-50);
+		}
+		D1.move_velocity(0);
+	}
 }

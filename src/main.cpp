@@ -13,7 +13,7 @@ void initialize() {
 	chassis.calibrate(true);
 	rotationSensor.reset_position();
 	rotationSensor.set_reversed(true);
-
+	D1.set_reversed(true);
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
@@ -37,8 +37,7 @@ void opcontrol() {
 		toggleFlipper();
 		toggleHolder();
 		toggleArm();
-		pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());
-		pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
+		runDescore();
 		pros::delay(20); // Run for 20 ms then update
 	}
 }
