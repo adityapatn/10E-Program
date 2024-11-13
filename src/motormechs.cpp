@@ -3,7 +3,7 @@
 pros::Motor I1 (18, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
-pros::Rotation rotation_sensor (1);
+pros::Rotation rotationSensor (1);
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
@@ -20,7 +20,9 @@ void runIntake() {
 //RunDescore and ResetDescore are never called, so it won't do anything unless we add a button check or run them in auton.
 
 void runDescore() {
-	D1.move_velocity(50);
+	if (controller.get_digital_new_press(DIGITAL_UP)) {
+		D1.move_absolute(100, 10);
+	}
 }
 
 void resetDescore() {

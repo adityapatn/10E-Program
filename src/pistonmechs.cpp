@@ -1,5 +1,4 @@
 #include "main.h"
-#include "pros/adi.hpp"
 
 pros::adi::Pneumatics goalHolder ('c', false);
 pros::adi::Pneumatics goalFlipper ('a', false);
@@ -11,7 +10,6 @@ void toggleHolder() {
     }
     
 }
-
 
 void toggleFlipper() {
     if (controller.get_digital_new_press(DIGITAL_B)) {
