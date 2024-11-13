@@ -31,7 +31,7 @@ void runDescore() {
 	//pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
 
 	if (controller.get_digital_new_press(DIGITAL_DOWN)) {
-		while (rotationSensor.get_position() > 500) {
+		while (rotationSensor.get_position() > 200) {
 			D1.move_velocity(-50);
 		}
 		D1.move_velocity(0);

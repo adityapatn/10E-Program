@@ -4,6 +4,7 @@
 #include "drive.h"
 #include "pros/adi.hpp"
 #include "pistonmechs.h"
+#include "motormechs.h"
 
 
 lemlib::Pose start(0, 0, 0);
@@ -13,17 +14,18 @@ void auton1() {
     chassis.turnToHeading(90, 40000);
     chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
     goalHolder.toggle();
-
-    /*
-    // MOGO CLAMPS
-    // Intake running for 1 sec
+	I1.move_velocity(200); // Intake running for 1 sec
+    pros::delay(1000);
+    I1.brake();
     chassis.turnToHeading(110, 1000);
     chassis.moveToPoint(25, 29.5, 2000);
     chassis.moveToPose(25, 29.5, 10, 1000);
     chassis.moveToPoint(25, 30.5, 2000);
-    //Itake should run for 3-5 Seconds
+    I1.move_velocity(200);
+    pros::delay(3000);
+    I1.brake();
     chassis.moveToPose(25, 29.5, 260, 2000);
-    //toggler Holder*/
+    goalHolder.toggle();
 }
 
 void auton2() {

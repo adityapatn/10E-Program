@@ -14,6 +14,7 @@ void initialize() {
 	rotationSensor.reset_position();
 	rotationSensor.set_reversed(true);
 	D1.set_reversed(true);
+	I1.set_brake_mode(MOTOR_BRAKE_COAST);
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
