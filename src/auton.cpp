@@ -15,7 +15,7 @@ void auton1() {
     chassis.setPose(start);
     setDescoreTarget(13000);
     chassis.turnToHeading(90 * team * side, 40000);
-    chassis.moveToPoint(0, 28, 2000, {.forwards = false}, true);
+    chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
     goalHolder.toggle();
     setDescoreTarget(0);
 	I1.move_velocity(200); //set the velocity for the intake motor
@@ -23,7 +23,7 @@ void auton1() {
     I1.brake();
     chassis.turnToHeading(120 * team * side, 1000);
     chassis.moveToPoint(25, 29.5, 2000);
-    chassis.moveToPose(25, 29.5, 15 * team * side, 1000);
+    chassis.moveToPose(25, 29.5, 5 * team * side, 1000);
     chassis.moveToPoint(25, 30.5, 2000);
     I1.move_velocity(200);
     pros::delay(3000);

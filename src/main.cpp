@@ -8,6 +8,8 @@
 #include "pros/screen.hpp"
 //the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 
+bool autonTest = true;
+
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {
 	chassis.calibrate(true);
@@ -28,12 +30,14 @@ void competition_initialize() {}
 
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
-	
+	auton1();
 }
 
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
-	auton1();
+	if (autonTest) {
+		auton1();
+	}
 
 	while (true) {
 		arcade();
