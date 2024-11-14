@@ -20,6 +20,10 @@ void runIntake() {
 	}
 }
 
+void setDescoreTarget(int x) {
+	target = x;
+}
+
 void runDescore() {
 
 	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());	

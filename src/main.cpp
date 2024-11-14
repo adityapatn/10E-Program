@@ -31,7 +31,7 @@ void autonomous() {}
 
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
-	//auton1();
+	auton1();
 
 	while (true) {
 		arcade();

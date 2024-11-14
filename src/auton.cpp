@@ -9,22 +9,29 @@
 
 lemlib::Pose start(0, 0, 0);
 
+int team = 1; //1 for red, -1 for blue
+int side = 1; //1 for right side of alliance line, -1 for left
+
 void auton1() {
     chassis.setPose(start);
-    chassis.turnToHeading(90, 40000);
-    chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
+    setDescoreTarget(13000);
+    chassis.turnToHeading(90 * team * side, 40000);
+    chassis.moveToPoint(0, 28, 2000, {.forwards = false}, false);
     goalHolder.toggle();
+    setDescoreTarget(0);
 	I1.move_velocity(200); // Intake running for 1 sec
     pros::delay(1000);
     I1.brake();
-    chassis.turnToHeading(110, 1000);
+    chassis.turnToHeading(120 * team * side, 1000);
     chassis.moveToPoint(25, 29.5, 2000);
-    chassis.moveToPose(25, 29.5, 10, 1000);
+    chassis.moveToPose(25, 29.5, 15 * team * side, 1000);
     chassis.moveToPoint(25, 30.5, 2000);
     I1.move_velocity(200);
     pros::delay(3000);
     I1.brake();
-    chassis.moveToPose(25, 29.5, 260, 2000);
+    chassis.moveToPose(25, 29.5, 260 * team * side, 2000);
+    setDescoreTarget(13000);
+    chassis.moveToPoint(73, 29.5, 0);
     goalHolder.toggle();
 }
 
