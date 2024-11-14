@@ -3,10 +3,10 @@
 pros::Motor I1 (18, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
-int target = 0;
-int margin = 750;
+int target = 0; //the target rotation sensor position, in ticks, for the descore motor
+int margin = 750; //the margin of error allowable, in ticks, where the descore motor will not try to approach the target further
 
-pros::Rotation rotationSensor (9);
+pros::Rotation rotationSensor (9); //the rotation sensor connected to the 36-tooth gear on the descore mechanism
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {

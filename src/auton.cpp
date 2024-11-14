@@ -6,7 +6,6 @@
 #include "pistonmechs.h"
 #include "motormechs.h"
 
-
 lemlib::Pose start(0, 0, 0);
 
 int team = 1; //1 for red, -1 for blue
@@ -16,11 +15,11 @@ void auton1() {
     chassis.setPose(start);
     setDescoreTarget(13000);
     chassis.turnToHeading(90 * team * side, 40000);
-    chassis.moveToPoint(0, 28, 2000, {.forwards = false}, false);
+    chassis.moveToPoint(0, 28, 2000, {.forwards = false}, true);
     goalHolder.toggle();
     setDescoreTarget(0);
-	I1.move_velocity(200); // Intake running for 1 sec
-    pros::delay(1000);
+	I1.move_velocity(200); //set the velocity for the intake motor
+    pros::delay(1000); //time to wait, in ms
     I1.brake();
     chassis.turnToHeading(120 * team * side, 1000);
     chassis.moveToPoint(25, 29.5, 2000);
