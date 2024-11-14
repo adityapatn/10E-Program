@@ -3,6 +3,9 @@
 pros::Motor I1 (18, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
+int target = 0;
+int margin = 750;
+
 pros::Rotation rotationSensor (9);
 
 void runIntake() {
@@ -17,23 +20,32 @@ void runIntake() {
 	}
 }
 
-//RunDescore and ResetDescore are never called, so it won't do anything unless we add a button check or run them in auton.
-
 void runDescore() {
-	if (controller.get_digital_new_press(DIGITAL_UP)) {
-		while (rotationSensor.get_position() < 82000) {
-			D1.move_velocity(50);
-		}
-		D1.move_velocity(0);
-	}
 
-	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());
+	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());	
 	//pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
 
+	//setting the target based on controller input
 	if (controller.get_digital_new_press(DIGITAL_DOWN)) {
-		while (rotationSensor.get_position() > 200) {
-			D1.move_velocity(-50);
-		}
-		D1.move_velocity(0);
+		target = 0;
+	}
+	if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
+		target = 13000;
+	}
+	if (controller.get_digital_new_press(DIGITAL_Y)) {
+		target = 98000;
+	}
+
+	//moving the descore motor based on target and position
+	if (rotationSensor.get_position() > target - margin && rotationSensor.get_position() < target + margin) {
+		//we are within the acceptable range, do nothing
+		D1.brake();
+	} else if (rotationSensor.get_position() < target) {
+		//we need to move upward
+		D1.move_velocity(50);
+		
+	} else {
+		//we know we need to move downward
+		D1.move_velocity(-50);
 	}
 }
