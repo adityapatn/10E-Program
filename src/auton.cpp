@@ -68,9 +68,6 @@ void autonSelector() {
             }
     }
     pros::screen::set_pen(pros::Color::gray); //pen set to color gray
-    pros::screen::draw_rect(260,260,100,100); //draws rectangle on the screen
-
-
-    
+    pros::screen::draw_rect(260,260,100,100); //draws rectangle on the screen    
     //we can multiply turn angle by team to change the direction our robot goes
 }
