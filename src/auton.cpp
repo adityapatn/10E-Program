@@ -45,16 +45,18 @@ void auton3() {
 
 void autonSelector() {
     //button drawn on screen to select team
+    //green button is submit button and turns gray when pressed
+    //will start auton after?
     int team = 1; //default team is 1
     pros::screen::set_pen(pros::Color::red); //pen set to color red
     pros::screen::draw_rect(50,50,200,200); //draws rectangle on the screen
     pros::screen::set_pen(pros::Color::green); //pen set to color red
-    pros::screen::draw_rect(260,260,100,100); //draws rectangle on the screen
+    pros::screen::draw_rect(400,50,200,200); //draws rectangle on the screen
     pros::screen_touch_status_s_t status; //declare type of variable status
     status = pros::screen::touch_status(); //changing status based on what is touched
     int touchX = status.x; //the x value of touch on screen is contained in touchX
     int touchY = status.y; //the y value of touch on screen is contained in touchY
-    while (!(touchX >= 260 && touchX <= 360) && !(touchY >= 260 && touchY <= 360)) {
+    while (!(touchX >= 400 && touchX <= 600) && !(touchY >= 50 && touchY <= 250)) {
         if ((touchX >= 50 && touchX <= 250) && (touchY >= 50 && touchY <= 250)) { //if touch is inside rectangle
         team = team * -1; //default team goes from 1 to -1 or vice versa
             if (team == -1) {
