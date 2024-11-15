@@ -28,7 +28,8 @@ void competition_initialize() {}
 
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
-	auton1();
+	autonSelector();
+	//auton1();
 }
 
 //runs operator control, restarts if robot is re-enabled
