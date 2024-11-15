@@ -5,6 +5,8 @@
 #include "pros/adi.hpp"
 #include "pistonmechs.h"
 #include "motormechs.h"
+#include <tuple>
+#include <string>
 
 lemlib::Pose start(0, 0, 0);
 
@@ -40,36 +42,49 @@ void auton2() {
 }
 
 void auton3() {
+    
+}
 
+std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
+
+void draw(std::tuple<int, int, int, int> rect, pros::Color color) {
+    int x1 = get<0>(rect);
+    int y1 = get<1>(rect);
+    int x2 = get<2>(rect);
+    int y2 = get<3>(rect);
+    pros::screen::set_pen(color);
+    pros::screen::fill_rect(x1, y1, x2, y2);
+}
+
+bool check(std::tuple<int, int, int, int> rect) {
+    int x1 = get<0>(rect);
+    int y1 = get<1>(rect);
+    int x2 = get<2>(rect);
+    int y2 = get<3>(rect);
+    
+    pros::screen_touch_status_s_t status;
+    status = pros::screen::touch_status();
+    int touchX = status.x;
+    int touchY = status.y;
+
+    if ((touchX >= x1 && touchX <= x2) && (touchY >= y1 && touchY <= y2)) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 void autonSelector() {
-    //button drawn on screen to select team
-    //green button is submit button and turns gray when pressed
-    //will start auton after?
-    int team = 1; //default team is 1
-    pros::screen::set_pen(pros::Color::red); //pen set to color red
-    pros::screen::draw_rect(50,50,200,200); //draws rectangle on the screen
-    pros::screen::set_pen(pros::Color::green); //pen set to color red
-    pros::screen::draw_rect(400,50,200,200); //draws rectangle on the screen
-    pros::screen_touch_status_s_t status; //declare type of variable status
-    status = pros::screen::touch_status(); //changing status based on what is touched
-    int touchX = status.x; //the x value of touch on screen is contained in touchX
-    int touchY = status.y; //the y value of touch on screen is contained in touchY
-    while (!(touchX >= 400 && touchX <= 600) && !(touchY >= 50 && touchY <= 250)) {
-        if ((touchX >= 50 && touchX <= 250) && (touchY >= 50 && touchY <= 250)) { //if touch is inside rectangle
-        team = team * -1; //default team goes from 1 to -1 or vice versa
-            if (team == -1) {
-                pros::screen::set_pen(pros::Color::blue); //pen set to color red
-                pros::screen::draw_rect(50,50,200,200); //draws rectangle on the screen
-            }
-        }
-            else {
-                pros::screen::set_pen(pros::Color::red); //pen set to color blue
-                pros::screen::draw_rect(50,50,200,200); //draws rectangle on the screen
+    
+    draw(rect1, pros::Color::red);
+
+    if (check(rect1)) {
+        team *= -1;
+        if (team == 1) {
+                draw(rect1, pros::Color::red);
+            } else {
+                draw(rect1, pros::Color::blue);
             }
     }
-    pros::screen::set_pen(pros::Color::gray); //pen set to color gray
-    pros::screen::draw_rect(260,260,100,100); //draws rectangle on the screen    
-    //we can multiply turn angle by team to change the direction our robot goes
+
 }

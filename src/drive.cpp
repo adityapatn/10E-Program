@@ -3,6 +3,8 @@
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "lemlib/chassis/chassis.hpp"
 
+//fully working ports: 1, 2, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+
 signed char R1port = 20;
 signed char R2port = 17;
 signed char R3port = 12;
