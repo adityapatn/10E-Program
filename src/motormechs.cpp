@@ -1,7 +1,7 @@
 #include "main.h"
 
-pros::Motor I1 (10, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
-pros::Motor D1 (12, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
+pros::Motor I1 (18, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
 int target = 0; //the target rotation sensor position, in ticks, for the descore motor
 int margin = 750; //the margin of error allowable, in ticks, where the descore motor will not try to approach the target further
@@ -10,10 +10,10 @@ pros::Rotation rotationSensor (14); //the rotation sensor connected to the 36-to
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
-		I1.move_velocity(600); // This is 200 because it's a 200rpm motor, but it wasn't. Advay is blind
+		I1.move_velocity(200); // This is 200 because it's a 200rpm motor, but it wasn't. Advay is blind
 	}
 	else if (controller.get_digital(DIGITAL_L1)) {
-		I1.move_velocity(-450);
+		I1.move_velocity(-150);
 	}
 	else {
 		I1.move_velocity(0);
