@@ -34,7 +34,8 @@ pros::MotorGroup left_motors ({L1port, L2port, L3port});  // Creates a motor gro
 
 lemlib::Drivetrain drivetrain(&left_motors, // left motor group
                               &right_motors, // right motor group
-                              16, // I don't know why 18 inches works better than 14.0 inch track width
+                              18
+                              , // I don't know why 18 inches works better than 14.0 inch track width
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
                               450, // drivetrain rpm is 360
                               2 // horizontal drift is 2 (for now)
