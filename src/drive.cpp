@@ -13,6 +13,8 @@ signed char L1port = -8;
 signed char L2port = -18;
 signed char L3port = -17;
 
+pros::IMU imu (16);
+
 //correct ports as of 11/15/24
 
 float wheelDiameter = lemlib::Omniwheel::NEW_325;
@@ -39,8 +41,6 @@ lemlib::Drivetrain drivetrain(&left_motors, // left motor group
                               450, // drivetrain rpm is 360
                               2 // horizontal drift is 2 (for now)
 );
-pros::IMU imu (10);
-
 
 // lateral PID controller
 lemlib::ControllerSettings lateral_controller (15, // proportional gain (kP) 15
