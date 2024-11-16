@@ -13,7 +13,7 @@ signed char L1port = -8;
 signed char L2port = -18;
 signed char L3port = -17;
 
-//correct ports as of 11/3/24
+//correct ports as of 11/15/24
 
 float wheelDiameter = lemlib::Omniwheel::NEW_325;
 float wheelTravel = M_PI;

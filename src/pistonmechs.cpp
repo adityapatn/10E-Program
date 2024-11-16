@@ -8,7 +8,6 @@ void toggleHolder() {
     if (controller.get_digital_new_press(DIGITAL_R2)) {
         goalHolder.toggle();
     }
-    
 }
 
 void toggleFlipper() {
