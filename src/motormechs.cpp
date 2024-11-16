@@ -1,6 +1,6 @@
 #include "main.h"
 
-pros::Motor I1 (18, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Motor I1 (15, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 pros::Motor D1 (2, pros::v5::MotorGears::red, pros::v5::MotorUnits::degrees);
 
 int target = 0; //the target rotation sensor position, in ticks, for the descore motor
