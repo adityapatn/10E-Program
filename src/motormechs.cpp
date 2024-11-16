@@ -10,10 +10,10 @@ pros::Rotation rotationSensor (9); //the rotation sensor connected to the 36-too
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
-		I1.move_velocity(200); // This is 200 because it's a 200rpm motor, but it wasn't. Advay is blind
+		I1.move_velocity(600); // This is 200 because it's a 200rpm motor, but it wasn't. Advay is blind
 	}
 	else if (controller.get_digital(DIGITAL_L1)) {
-		I1.move_velocity(-150);
+		I1.move_velocity(-450);
 	}
 	else {
 		I1.move_velocity(0);

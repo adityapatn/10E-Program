@@ -5,13 +5,13 @@
 
 //fully working ports: 1, 2, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
 
-signed char R1port = 20;
-signed char R2port = 17;
-signed char R3port = 12;
+signed char R1port = 9;
+signed char R2port = 21;
+signed char R3port = 19;
 
-signed char L1port = -10;
-signed char L2port = -8;
-signed char L3port = -1;
+signed char L1port = -8;
+signed char L2port = -18;
+signed char L3port = -17;
 
 //correct ports as of 11/3/24
 

@@ -1,8 +1,8 @@
 #include "main.h"
 
-pros::adi::Pneumatics goalHolder ('c', false);
+pros::adi::Pneumatics goalHolder ('e', false);
 pros::adi::Pneumatics goalFlipper ('a', false);
-pros::adi::Pneumatics arm ('h', false);
+pros::adi::Pneumatics arm ('d', false);
 
 void toggleHolder() {
     if (controller.get_digital_new_press(DIGITAL_R2)) {
