@@ -13,36 +13,12 @@ lemlib::Pose start(0, 0, 0);
 int team = 1; //1 for red, -1 for blue
 int side = 1; //1 for right side of alliance line, -1 for left
 
+//old match auton
 void auton1() {
-    chassis.setPose(start);
-    //setDescoreTarget(13000);
+    chassis.setPose(start);   
     chassis.turnToHeading(90 * team * side, 40000);
     chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
     goalHolder.toggle();
-    //setDescoreTarget(0);
-	//I1.move_velocity(600); //set the velocity for the intake motor
-    pros::delay(1000); //time to wait, in ms
-    //I1.brake();
-    chassis.turnToHeading(120 * team * side, 1000);
-    chassis.moveToPoint(25, 29.5, 2000);
-    chassis.moveToPose(25, 29.5, 5 * team * side, 1000);
-    chassis.moveToPoint(25, 30.5, 2000);
-    //I1.move_velocity(200);
-    pros::delay(3000);
-    //I1.brake();
-    chassis.moveToPose(25, 29.5, 260 * team * side, 2000);
-    //setDescoreTarget(13000);
-    chassis.moveToPoint(73, 29.5, 0);
-    goalHolder.toggle();
-}
-
-void auton2() {
-    chassis.setPose(start);
-    //setDescoreTarget(13000);
-    chassis.turnToHeading(90 * team * side, 40000);
-    chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
-    goalHolder.toggle();
-    //setDescoreTarget(0);
 	I1.move_velocity(600); //set the velocity for the intake motor
     pros::delay(1000); //time to wait, in ms
     I1.brake();
@@ -54,19 +30,59 @@ void auton2() {
     pros::delay(3000);
     I1.brake();
     chassis.moveToPose(25, 29.5, 260 * team * side, 2000);
-    //setDescoreTarget(13000);
     chassis.moveToPoint(73, 29.5, 0);
     goalHolder.toggle();
 }
 
-//drive forward 12 inches if our alliance partners have a win point auton
+//old skills auton
 void auton2() {
+    chassis.setPose(start);
+    
+    chassis.turnToHeading(90 * team * side, 40000);
+    chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
+    goalHolder.toggle();
+    setDescoreTarget(0);
+	I1.move_velocity(600); //set the velocity for the intake motor
+    pros::delay(1000); //time to wait, in ms
+    I1.brake();
+    chassis.turnToHeading(120 * team * side, 1000);
+    chassis.moveToPoint(25, 29.5, 2000);
+    chassis.moveToPose(25, 29.5, 5 * team * side, 1000);
+    chassis.moveToPoint(25, 30.5, 2000);
+    I1.move_velocity(200);
+    pros::delay(3000);
+    I1.brake();
+    chassis.moveToPose(25, 29.5, 260 * team * side, 2000);
+    
+    chassis.moveToPoint(73, 29.5, 0);
+    goalHolder.toggle();
+}
+
+//drive forward 12 inches if our alliance partners have a win point auton, this is last resort if auton 4,5,6,7,8 don't work 
+void auton3() {
     chassis.setPose(start);
     chassis.moveToPose(0, 30, 180, 20000, {.forwards = false});
 }
 
-void auton3() {
+void auton4() {
     
+}
+
+void auton5() {
+
+}
+
+void auton6() {
+
+}
+
+void auton7() {
+
+}
+
+
+void auton8() {
+
 }
 
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
