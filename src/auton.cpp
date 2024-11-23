@@ -65,15 +65,15 @@ void auton3() {
 }
 
 void auton4() {
-    
+    //red +, and blue + 
 }
 
 void auton5() {
-
+    //red -, and blue - 
 }
 
 void auton6() {
-
+    // auton skills 
 }
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
 
