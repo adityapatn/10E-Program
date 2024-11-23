@@ -75,16 +75,6 @@ void auton5() {
 void auton6() {
 
 }
-
-void auton7() {
-
-}
-
-
-void auton8() {
-
-}
-
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
 
 void draw(std::tuple<int, int, int, int> rect, pros::Color color) {
