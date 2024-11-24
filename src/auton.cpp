@@ -5,8 +5,6 @@
 #include "pros/adi.hpp"
 #include "pistonmechs.h"
 #include "motormechs.h"
-#include <tuple>
-#include <string>
 
 lemlib::Pose start(0, 0, 0);
 
@@ -60,13 +58,10 @@ void auton2() {
 }
 
 //drive forward 12 inches if our alliance partners have a win point auton
-void auton2() {
+void auton3() {
     chassis.setPose(start);
     chassis.moveToPose(0, 30, 180, 20000, {.forwards = false});
-}
-
-void auton3() {
-    
+    setDescoreTarget(13000);
 }
 
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
