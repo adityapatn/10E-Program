@@ -73,6 +73,7 @@ void auton5() {
 void auton6() {
     // auton skills 
 }
+
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
 
 void draw(std::tuple<int, int, int, int> rect, pros::Color color) {
