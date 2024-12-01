@@ -5,8 +5,6 @@
 #include "pros/adi.hpp"
 #include "pistonmechs.h"
 #include "motormechs.h"
-#include <tuple>
-#include <string>
 
 lemlib::Pose start(0, 0, 0);
 
@@ -57,7 +55,7 @@ void auton2() {
     goalHolder.toggle();
 }
 
-//drive forward 12 inches if our alliance partners have a win point auton, this is last resort if auton 4,5,6,7,8 don't work 
+//drive forward 12 inches if our alliance partners have a win point auton
 void auton3() {
     chassis.setPose(start);
     chassis.moveToPose(0, 30, 180, 20000, {.forwards = false});
@@ -74,6 +72,7 @@ void auton5() {
 void auton6() {
     // auton skills 
 }
+
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
 
 void draw(std::tuple<int, int, int, int> rect, pros::Color color) {
