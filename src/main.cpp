@@ -25,7 +25,7 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-	auton2();
+	auton3();
 }
 
 //runs operator control, restarts if robot is re-enabled
@@ -38,7 +38,6 @@ void opcontrol() {
 		runIntake();
 		toggleFlipper();
 		toggleHolder();
-		toggleArm();
 		pros::delay(20); // Run for 20 ms then update
 	}
 }

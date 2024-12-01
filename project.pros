@@ -265,8 +265,8 @@
     },
     "upload_options": {
       "description": "Version 1.0",
-      "icon": "planet",
-      "slot": 1
+      "icon": "pros",
+      "slot": 3
     },
     "use_early_access": false
   }

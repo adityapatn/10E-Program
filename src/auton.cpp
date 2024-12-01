@@ -39,7 +39,6 @@ void auton2() {
     chassis.turnToHeading(90 * team * side, 40000);
     chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
     goalHolder.toggle();
-    setDescoreTarget(0);
 	I1.move_velocity(600); //set the velocity for the intake motor
     pros::delay(1000); //time to wait, in ms
     I1.brake();
@@ -59,7 +58,9 @@ void auton2() {
 //drive forward 12 inches if our alliance partners have a win point auton
 void auton3() {
     chassis.setPose(start);
-    chassis.moveToPose(0, 30, 180, 20000, {.forwards = false});
+    chassis.moveToPose(0, 24,0, 2000);
+    //chassis.turnToHeading(90,4000) this is the code for angular controller
+    
 }
 
 void auton4() {
