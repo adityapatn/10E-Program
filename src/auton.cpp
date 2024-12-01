@@ -115,5 +115,4 @@ void autonSelector() {
                 draw(rect1, pros::Color::blue);
             }
     }
-
 }
