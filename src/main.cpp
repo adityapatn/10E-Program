@@ -38,7 +38,6 @@ void opcontrol() {
 		runIntake();
 		toggleFlipper();
 		toggleHolder();
-		toggleArm();
 		pros::delay(20); // Run for 20 ms then update
 	}
 }

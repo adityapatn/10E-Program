@@ -59,6 +59,8 @@ void auton2() {
 void auton3() {
     chassis.setPose(start);
     chassis.moveToPose(0, 30, 180, 20000, {.forwards = false});
+    //chassis.turnToHeading(90,4000) this is the code for angular controller
+    
 }
 
 void auton4() {
