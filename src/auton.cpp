@@ -55,6 +55,14 @@ void auton2() {
     goalHolder.toggle();
 }
 
+void auton_skills() {
+    chassis.setPose(start);
+    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true);
+    goalHolder.toggle();
+    chassis.moveToPose(0, 14, 180, 2000);
+
+}
+
 //drive forward 12 inches if our alliance partners have a win point auton
 void auton3() {
     chassis.setPose(start);
