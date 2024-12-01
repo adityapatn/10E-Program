@@ -41,7 +41,6 @@ void auton2() {
     chassis.turnToHeading(90 * team * side, 40000);
     chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
     goalHolder.toggle();
-    setDescoreTarget(0);
 	I1.move_velocity(600); //set the velocity for the intake motor
     pros::delay(1000); //time to wait, in ms
     I1.brake();
