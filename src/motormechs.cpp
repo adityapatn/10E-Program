@@ -1,7 +1,7 @@
 #include "main.h"
 
-pros::Motor I1 (18, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
-pros::Motor C1 (19, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Motor I1 (9, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
+pros::Motor C1 (12, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 
 pros::Rotation rotationSensor (14); //the rotation sensor connected to the 36-tooth gear on the descore mechanism
 
