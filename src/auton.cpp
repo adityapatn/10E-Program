@@ -55,34 +55,33 @@ void auton2() {
     goalHolder.toggle();
 }
 
-void auton_skills() {
-    chassis.setPose(start); //set start position
-    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
-    goalHolder.toggle(); //clamp mogo
-    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
-    I1.move_velocity(600); //set the velocity for the intake motor
-    pros::delay(1000); //time to wait, in ms
-    I1.brake();
-    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
-    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
-
-}
-
-void auton_skills() {
-    chassis.setPose(start); //set start position
-    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
-    goalHolder.toggle(); //clamp mogo
-    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
-    I1.move_velocity(600); //set the velocity for the intake motor
-    pros::delay(1000); //time to wait, in ms
-    I1.brake();
-    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
-    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
-
-}
-
-
 void auton3() {
+    chassis.setPose(start); //set start position
+    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
+    goalHolder.toggle(); //clamp mogo
+    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
+    I1.move_velocity(600); //set the velocity for the intake motor
+    pros::delay(1000); //time to wait, in ms
+    I1.brake();
+    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
+    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
+
+}
+
+void auton4() {
+    chassis.setPose(start); //set start position
+    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
+    goalHolder.toggle(); //clamp mogo
+    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
+    I1.move_velocity(600); //set the velocity for the intake motor
+    pros::delay(1000); //time to wait, in ms
+    I1.brake();
+    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
+    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
+
+}
+
+void auton5() {
     chassis.setPose(0, 0, 0);
     chassis.moveToPoint(0,-24, 1000,{.forwards = false}, true);
     chassis.turnToHeading(-20, 500);
@@ -100,16 +99,10 @@ void auton3() {
     //chassis.moveToPoint(-1,-35,1000,{.forwards = false}, true);
 }
 
-void auton4() {
-    //red +, and blue + 
-}
-
-void auton5() {
-    //red -, and blue - 
-}
-
 void auton6() {
-    // auton skills 
+    //red +, and blue + 
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, 24, 4000);
 }
 
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);

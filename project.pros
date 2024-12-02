@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "auton testing",
+    "project_name": "robotics-program",
     "target": "v5",
     "templates": {
       "LemLib": {
