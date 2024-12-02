@@ -55,6 +55,32 @@ void auton2() {
     goalHolder.toggle();
 }
 
+void auton_skills() {
+    chassis.setPose(start); //set start position
+    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
+    goalHolder.toggle(); //clamp mogo
+    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
+    I1.move_velocity(600); //set the velocity for the intake motor
+    pros::delay(1000); //time to wait, in ms
+    I1.brake();
+    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
+    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
+
+}
+
+void auton_skills() {
+    chassis.setPose(start); //set start position
+    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
+    goalHolder.toggle(); //clamp mogo
+    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
+    I1.move_velocity(600); //set the velocity for the intake motor
+    pros::delay(1000); //time to wait, in ms
+    I1.brake();
+    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
+    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
+
+}
+
 
 void auton3() {
     chassis.setPose(0, 0, 0);
