@@ -32,7 +32,7 @@ void auton1() {
     goalHolder.toggle();
 }
 
-//old skills auton
+//old auton
 void auton2() {
     chassis.setPose(start);
     
@@ -55,12 +55,23 @@ void auton2() {
     goalHolder.toggle();
 }
 
-//drive forward 12 inches if our alliance partners have a win point auton
+
 void auton3() {
-    chassis.setPose(start);
-    chassis.moveToPose(0, 24,0, 2000);
-    //chassis.turnToHeading(90,4000) this is the code for angular controller
-    
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0,-24, 1000,{.forwards = false}, true);
+    chassis.turnToHeading(-20, 500);
+    chassis.moveToPoint(12,-36, 1000,{.forwards = false}, true);
+    pros::delay(500);
+    goalHolder.toggle();
+    C1.move_velocity(200);
+    pros::delay(1000);
+    C1.brake();
+    goalHolder.toggle();
+    chassis.moveToPose(0,-60,0, 1000);
+    chassis.turnToHeading(-240,1000);
+
+    //chassis.moveToPose(0,-34,-15,500);
+    //chassis.moveToPoint(-1,-35,1000,{.forwards = false}, true);
 }
 
 void auton4() {
