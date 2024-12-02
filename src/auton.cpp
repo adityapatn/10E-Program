@@ -34,7 +34,7 @@ void auton1() {
 
 //old auton
 void auton2() {
-    chassis.setPose(start);
+    //chassis.setPose(start);
     
     chassis.turnToHeading(90 * team * side, 40000);
     chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
@@ -55,31 +55,15 @@ void auton2() {
     goalHolder.toggle();
 }
 
-void auton3() {
-    chassis.setPose(start); //set start position
-    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
-    goalHolder.toggle(); //clamp mogo
-    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
-    I1.move_velocity(600); //set the velocity for the intake motor
-    pros::delay(1000); //time to wait, in ms
-    I1.brake();
-    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
-    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
+//void auton3() {
+    
 
-}
+//}
 
-void auton4() {
-    chassis.setPose(start); //set start position
-    chassis.moveToPoint(0, 2, 2000, {.forwards = false}, true); //move to mobile goal
-    goalHolder.toggle(); //clamp mogo
-    chassis.moveToPose(0, 26, 180, 2000); //move to red ring
-    I1.move_velocity(600); //set the velocity for the intake motor
-    pros::delay(1000); //time to wait, in ms
-    I1.brake();
-    chassis.moveToPose(0, 26, 90, 2000); //turn to red ring
-    chassis.moveToPoint(24, 26, 2000, {.forwards = false}, true); //move to mobile goal
+//void auton4() {
+    
 
-}
+//}
 
 void auton5() {
     chassis.setPose(0, 0, 0);
@@ -92,8 +76,9 @@ void auton5() {
     pros::delay(1000);
     C1.brake();
     goalHolder.toggle();
-    chassis.moveToPose(0,-60,0, 1000);
-    chassis.turnToHeading(-240,1000);
+    chassis.moveToPose(36,0,180, 1000);
+    //chassis.turnToHeading(30,1000);
+    //chassis.moveToPose(-10,0,180,2000);
 
     //chassis.moveToPose(0,-34,-15,500);
     //chassis.moveToPoint(-1,-35,1000,{.forwards = false}, true);
