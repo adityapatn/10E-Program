@@ -32,10 +32,9 @@ void auton1() {
     goalHolder.toggle();
 }
 
-//old auton
+//old skills auton
 void auton2() {
     //chassis.setPose(start);
-    
     chassis.turnToHeading(90 * team * side, 40000);
     chassis.moveToPoint(0, 27, 2000, {.forwards = false}, true);
     goalHolder.toggle();
@@ -55,17 +54,8 @@ void auton2() {
     goalHolder.toggle();
 }
 
-//void auton3() {
-    
-
-//}
-
-//void auton4() {
-    
-
-//}
-
-void auton5() {
+//working auton
+void auton3() {
     chassis.setPose(0, 0, 0);
     chassis.moveToPoint(0,-24, 1000,{.forwards = false}, true);
     chassis.turnToHeading(-20, 500);
@@ -77,17 +67,18 @@ void auton5() {
     C1.brake();
     goalHolder.toggle();
     chassis.moveToPose(36,0,180, 1000);
-    //chassis.turnToHeading(30,1000);
-    //chassis.moveToPose(-10,0,180,2000);
-
-    //chassis.moveToPose(0,-34,-15,500);
-    //chassis.moveToPoint(-1,-35,1000,{.forwards = false}, true);
 }
 
-void auton6() {
-    //red +, and blue + 
+//test program for tuning lateral controller
+void auton4() {
     chassis.setPose(0, 0, 0);
     chassis.moveToPoint(0, 24, 4000);
+}
+
+//test program for tuning angular controller
+void auton5() {
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(90, 4000);
 }
 
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
