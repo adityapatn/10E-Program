@@ -11,7 +11,7 @@ signed char R3port = 14;
 
 signed char L1port = -8;
 signed char L2port = -15;
-signed char L3port = -17;
+signed char L3port = -19;
 
 pros::IMU imu (16);
 
@@ -39,7 +39,7 @@ lemlib::Drivetrain drivetrain(&left_motors, // left motor group
                               14
                               , // I don't know why 18 inches works better than 14.0 inch track width
                               lemlib::Omniwheel::NEW_325, // using new 3.25" omnis
-                              450, // drivetrain rpm is 360
+                              450, // drivetrain rpm is 450
                               2 // horizontal drift is 2 (for now)
 );
 
