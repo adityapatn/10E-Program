@@ -10,7 +10,7 @@ void toggleHolder() {
 }
 
 void toggleFlipper() {
-    if (controller.get_digital_new_press(DIGITAL_B)) {
+    if (controller.get_digital_new_press(DIGITAL_L2)) {
         goalFlipper.toggle();
     }
 }
