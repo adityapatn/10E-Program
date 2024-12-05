@@ -3,7 +3,7 @@
 #include "lemlib/chassis/trackingWheel.hpp"
 #include "lemlib/chassis/chassis.hpp"
 
-//fully working ports: 1, 2, 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21,
+//fully working ports: 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21,
 
 signed char R1port = 18;
 signed char R2port = 10;
@@ -56,9 +56,9 @@ lemlib::ControllerSettings lateral_controller (10, // proportional gain (kP) 15
 );
 
 // angular PID controller
-lemlib::ControllerSettings angular_controller (1.5, // proportional gain (kP) 2
-                                              1, // integral gain (kI)
-                                              7, // derivative gain (kD) 10
+lemlib::ControllerSettings angular_controller (1.7, // proportional gain (kP) 2
+                                              4, // integral gain (kI)
+                                              8.5, // derivative gain (kD) 10
                                               3, // anti windup 3
                                               1, // small error range, in degrees 1 
                                               100, // small error range timeout, in milliseconds 100
