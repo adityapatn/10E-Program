@@ -14,6 +14,7 @@ void initialize() {
 	rotationSensor.reset_position();
 	rotationSensor.set_reversed(true);
 	I1.set_brake_mode(MOTOR_BRAKE_COAST);
+	C1.set_brake_mode_(MOTOR_BRAKE_HOLD);
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
@@ -27,7 +28,7 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-	auton5();
+	auton3();
 }
 
 //runs operator control, restarts if robot is re-enabled
