@@ -49,8 +49,8 @@ void auton3() {
     chassis.turnToHeading(180, 500);
     chassis.moveToPoint(25, -60, 2000);
     chassis.turnToHeading(90, 500);
-    chasis.moveToPoint(-15, -60, 1000, {.forwards = false});
-    chassis.swingToHeading(0, DriveSide::LEFT, 500);
+    chassis.moveToPoint(-15, -60, 1000, {.forwards = false});
+    chassis.swingToHeading(0, lemlib::DriveSide::LEFT, 500);
     //chassis.turnToHeading(-180, 1000);
     chassis.moveToPose(0, -50, 0, 100); // make sure this is right orientation
     I1.move_velocity(600);
