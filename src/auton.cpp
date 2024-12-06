@@ -21,9 +21,58 @@ void auton1() {
    
 }
 
-//old skills auton
+// skills auton
+
+// this skills auton is divided into 4 parts for the fur mobile goals in 4 different corners
 void auton2() {
-    
+    // part 1 
+    chassis.setPose(0,-66.6,0);
+    C1.move_velocity(200);
+    chassis.moveToPoint(0,-48.5,2000);
+    chassis.turnToHeading(-90, 750);
+    chassis.moveToPoint(16,-48.5,2000, {.forwards = false});
+    goalHolder.toggle();
+    chassis.turnToHeading(90,1000);
+    I1.move_velocity(600);
+    chassis.moveToPoint(25,-48.5,1000);
+    C1.move_velocity(200);
+    pros::delay(2000);
+    chassis.moveToPoint(56.6,-48.5, 1000);
+    pros::delay(2000);
+    chassis.turnToHeading(-150,1000);
+    chassis.moveToPoint(51.5,-57.6,500);
+    pros::delay(2000);
+    chassis.turnToHeading(-58,1000);
+    chassis.moveToPoint(66.2,-66.66, 1500, {.forwards = false});
+    C1.brake();
+    I1.brake();
+    goalHolder.toggle();
+    // part 2 
+    chassis.moveToPoint(37.14,-48.5,1000);
+    chassis.turnToHeading(90,750);
+    chassis.moveToPoint(-17.2,-48.5,2000,{.forwards = false});
+    goalHolder.toggle();
+    chassis.turnToHeading(-90,1000);
+    pros::delay(100);
+    C1.move_velocity(200);
+    I1.move_velocity(600);
+    chassis.moveToPoint(-42.5,-48.5,1000);
+    pros::delay(1500);
+    chassis.moveToPoint(-55.8,-48.5,1000);
+    pros::delay(1500);
+    chassis.turnToHeading(158,1000);
+    chassis.moveToPoint(-52.1,-57.44,1000);
+    pros::delay(1500);
+    chassis.turnToHeading(-58.6,1000);
+    chassis.moveToPoint(-66.75,-66.36,1000,{.forwards = false});
+    C1.brake();
+    I1.brake();
+    goalHolder.toggle();
+
+    chassis.moveToPoint(-36.6,-47.2756,1000);
+    chassis.turnToHeading(0,1000);
+    chassis.moveToPoint(-36.6,3441,246);
+
 }
 
 //working auton
@@ -32,7 +81,7 @@ void auton3() {
     chassis.moveToPoint(32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(140, 1000);
     chassis.moveToPoint(27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
-    pros::delay(100);
+    pros::delay(1000);
     goalHolder.toggle();
     C1.move_velocity(200);
     pros::delay(1000);
@@ -59,12 +108,12 @@ void auton3() {
     C1.move_velocity(200);
     pros::delay(1000);
     C1.brake();
-    chassis.moveToPose(0, -71, 0, 400, {.forwards = false}); //
+    chassis.moveToPose(0, -74, 0, 400, {.forwards = false}); //
     C1.move_velocity(200); // runs conveyor at 200 RPM (max)
     pros::delay(1000); //tells the obot to do nothing for 1 second.
     C1.brake(); // stops the conveyors
     I1.move_velocity(600); // runs intake at 600 RPM (max)
-    chassis.moveToPose(0, -30, 0, 500); //tells the robot to go to (0,-30) taking 0.5 seconds
+    chassis.moveToPose(0, -30, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
     goalFlipper.toggle(); //activates Goal flipper mech 
     I1.brake(); // stops intake
     
