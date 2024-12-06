@@ -100,20 +100,19 @@ void auton3() {
     chassis.turnToHeading(90, 500);
     chassis.moveToPoint(-15, -60, 1000, {.forwards = false});
     chassis.swingToHeading(0, lemlib::DriveSide::LEFT, 500);
-    //chassis.turnToHeading(-180, 1000);
-    chassis.moveToPose(0, -50, 0, 100); // make sure this is right orientation
+    chassis.moveToPose(0, -50, 0, 100);
     I1.move_velocity(600);
     pros::delay(1000);
     I1.brake();
     C1.move_velocity(200);
     pros::delay(1000);
     C1.brake();
-    chassis.moveToPose(0, -74, 0, 400, {.forwards = false}); //
+    chassis.moveToPose(0, -72, 0, 400, {.forwards = false}); //
     C1.move_velocity(200); // runs conveyor at 200 RPM (max)
-    pros::delay(1000); //tells the obot to do nothing for 1 second.
+    pros::delay(1000);
     C1.brake(); // stops the conveyors
     I1.move_velocity(600); // runs intake at 600 RPM (max)
-    chassis.moveToPose(0, -30, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
+    chassis.moveToPose(0, -30, 0, 500); //tells the robot to go to (0,-30) taking 0.5 seconds
     goalFlipper.toggle(); //activates Goal flipper mech 
     I1.brake(); // stops intake
     
