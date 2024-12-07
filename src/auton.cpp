@@ -28,9 +28,12 @@ void auton2() {
     // part 1 
     chassis.setPose(0,-66.6,0);
     C1.move_velocity(200);
+    pros::delay(1000);
     chassis.moveToPoint(0,-48.5,2000);
+    C1.brake();
     chassis.turnToHeading(-90, 750);
-    chassis.moveToPoint(16,-48.5,2000, {.forwards = false});
+    chassis.moveToPoint(16,-48.5,2000, {.forwards = false, .maxSpeed = 200});
+    pros::delay(500);
     goalHolder.toggle();
     chassis.turnToHeading(90,1000);
     I1.move_velocity(600);
@@ -68,14 +71,31 @@ void auton2() {
     C1.brake();
     I1.brake();
     goalHolder.toggle();
-
+    //part 3
     chassis.moveToPoint(-36.6,-47.2756,1000);
     chassis.turnToHeading(0,1000);
-    chassis.moveToPoint(-36.6,3441,246);
+    chassis.moveToPoint(-36.6,51.5,4000);
+    chassis.turnToHeading(-130,1000);
+    chassis.moveToPoint(-27.2,59.2,1000);
+    goalHolder.toggle();
+    C1.move_velocity(600);
+    I1.move_velocity(200);
+    chassis.moveToPose(-46.4,60,90,1000);
+    pros::delay(1500);
+    chassis.turnToHeading(180,1000);
+    chassis.moveToPoint(-46.4,49.6,1000);
+    pros::delay(1500);
+    chassis.turnToHeading(-90,1000);
+    chassis.moveToPoint(-57.5,49.6,500);   
+    pros::delay(1500);
+    chassis.turnToHeading(150,1000);
+    chassis.moveToPoint(-66.7,65.7,1000,{.forwards = false});
+    C1.brake();
+    I1.brake();
 
 }
 
-//working auton
+//working auton for right side
 void auton3() {
     chassis.setPose(start);
     chassis.moveToPoint(32, -39.5, 1000,{.forwards = false}, true);
@@ -90,31 +110,38 @@ void auton3() {
     chassis.moveToPoint(50, -25, 1000);
     I1.move_velocity(600);
     C1.move_velocity(200);
-    pros::delay(3000);
+    pros::delay(1500);
     I1.brake();
     C1.brake();
     chassis.moveToPose(25, -25, 90, 2000, {.forwards = false}, true);
     goalHolder.toggle();
     chassis.turnToHeading(180, 500);
-    chassis.moveToPoint(25, -60, 2000);
+    chassis.moveToPoint(25, -55, 2000);
     chassis.turnToHeading(90, 500);
-    chassis.moveToPoint(-15, -60, 1000, {.forwards = false});
-    chassis.swingToHeading(0, lemlib::DriveSide::LEFT, 500);
-    chassis.moveToPose(0, -50, 0, 100);
+    chassis.moveToPoint(8, -55, 1000, {.forwards = false});
+    chassis.turnToHeading(0, 1000);
+    chassis.moveToPoint(8, -67, 1000,{.forwards = false, .maxSpeed = 200});
+    pros::delay(1000);
     I1.move_velocity(600);
-    pros::delay(1000);
-    I1.brake();
     C1.move_velocity(200);
-    pros::delay(1000);
+    pros::delay(2500);
     C1.brake();
-    chassis.moveToPose(0, -72, 0, 400, {.forwards = false}); //
-    C1.move_velocity(200); // runs conveyor at 200 RPM (max)
-    pros::delay(1000);
-    C1.brake(); // stops the conveyors
-    I1.move_velocity(600); // runs intake at 600 RPM (max)
-    chassis.moveToPose(0, -30, 0, 500); //tells the robot to go to (0,-30) taking 0.5 seconds
+    //chassis.swingToHeading(0,lemlib::DriveSide::LEFT, 500);
+    //chassis.moveToPose(0, -71, 0, 1000);
+    //I1.move_velocity(600);
+    //pros::delay(1000);
+    //I1.brake();
+    //C1.move_velocity(200);
+    //pros::delay(1000);
+    //C1.brake();
+    //chassis.moveToPose(0, -72, 0, 400, {.forwards = false}); //
+    //C1.move_velocity(200); // runs conveyor at 200 RPM (max)
+    ///pros::delay(1000);
+    //C1.brake(); // stops the conveyors
+    //I1.move_velocity(600); // runs intake at 600 RPM (max)
+    chassis.moveToPose(0, 23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
     goalFlipper.toggle(); //activates Goal flipper mech 
-    I1.brake(); // stops intake
+    //I1.brake(); // stops intake
     
 }
 
@@ -128,6 +155,10 @@ void auton4() {
 void auton5() {
     chassis.setPose(start);
     chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
+}
+
+void auton6() {
+
 }
 
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
