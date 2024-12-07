@@ -95,7 +95,7 @@ void auton2() {
 
 }
 
-//working auton for right side
+//working auton for red right side
 void auton3() {
     chassis.setPose(start);
     chassis.moveToPoint(32, -39.5, 1000,{.forwards = false}, true);
@@ -115,6 +115,11 @@ void auton3() {
     C1.brake();
     chassis.moveToPose(25, -25, 90, 2000, {.forwards = false}, true);
     goalHolder.toggle();
+    
+    /*
+    chassis.turnToHeading(180, 500);
+    chassis.moveToPoint(25, -55, 2000);
+    chassis.turnToHeading(90, 500);
     //chassis.turnToHeading(180, 500);
     //chassis.moveToPoint(25, -55, 2000);
     /*chassis.turnToHeading(90, 500);
@@ -157,8 +162,39 @@ void auton5() {
     chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
 }
 
+//match auton for blue left side
 void auton6() {
-
+    chassis.setPose(start);
+    chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
+    chassis.turnToHeading(40, 1000);
+    chassis.moveToPoint(27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
+    pros::delay(1000);
+    goalHolder.toggle();
+    C1.move_velocity(200);
+    pros::delay(1000);
+    C1.brake();
+    chassis.turnToHeading(100, 500);
+    chassis.moveToPoint(50, 25, 1000);
+    I1.move_velocity(600);
+    C1.move_velocity(200);
+    pros::delay(1500);
+    I1.brake();
+    C1.brake();
+    chassis.moveToPose(25, 25, 90, 2000, {.forwards = false}, true);
+    goalHolder.toggle();
+    chassis.turnToHeading(0, 500);
+    chassis.moveToPoint(25, 55, 2000);
+    chassis.turnToHeading(90, 500);
+    chassis.moveToPoint(8, 55, 1000, {.forwards = false});
+    chassis.turnToHeading(180, 1000);
+    chassis.moveToPoint(8, 67, 1000,{.forwards = false, .maxSpeed = 200});
+    pros::delay(1000);
+    I1.move_velocity(600);
+    C1.move_velocity(200);
+    pros::delay(2500);
+    C1.brake();
+    chassis.moveToPose(0, 23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
+    goalFlipper.toggle(); //activates goal flipper mech 
 }
 
 std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);

@@ -45,7 +45,7 @@ void opcontrol() {
 		
 		printf("X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
-		pros::delay(20); // Run for 20 ms then update
+		pros::delay(15); // Run for 15 ms then update
 
 	}
 }
