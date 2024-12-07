@@ -115,9 +115,9 @@ void auton3() {
     C1.brake();
     chassis.moveToPose(25, -25, 90, 2000, {.forwards = false}, true);
     goalHolder.toggle();
-    chassis.turnToHeading(180, 500);
-    chassis.moveToPoint(25, -55, 2000);
-    chassis.turnToHeading(90, 500);
+    //chassis.turnToHeading(180, 500);
+    //chassis.moveToPoint(25, -55, 2000);
+    /*chassis.turnToHeading(90, 500);
     chassis.moveToPoint(8, -55, 1000, {.forwards = false});
     chassis.turnToHeading(0, 1000);
     chassis.moveToPoint(8, -67, 1000,{.forwards = false, .maxSpeed = 200});
@@ -133,14 +133,14 @@ void auton3() {
     //I1.brake();
     //C1.move_velocity(200);
     //pros::delay(1000);
-    //C1.brake();
+    //C1.brake();*/
     //chassis.moveToPose(0, -72, 0, 400, {.forwards = false}); //
     //C1.move_velocity(200); // runs conveyor at 200 RPM (max)
     ///pros::delay(1000);
     //C1.brake(); // stops the conveyors
     //I1.move_velocity(600); // runs intake at 600 RPM (max)
-    chassis.moveToPose(0, 23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
-    goalFlipper.toggle(); //activates Goal flipper mech 
+    //chassis.moveToPose(0, 23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
+    //goalFlipper.toggle(); //activates Goal flipper mech 
     //I1.brake(); // stops intake
     
 }
