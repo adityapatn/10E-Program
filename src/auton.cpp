@@ -115,6 +115,8 @@ void auton3() {
     C1.brake();
     chassis.moveToPose(25, -25, 90, 2000, {.forwards = false}, true);
     goalHolder.toggle();
+    
+    /*
     chassis.turnToHeading(180, 500);
     chassis.moveToPoint(25, -55, 2000);
     chassis.turnToHeading(90, 500);
@@ -128,6 +130,7 @@ void auton3() {
     C1.brake();
     chassis.moveToPose(0, -23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
     goalFlipper.toggle(); //activates goal flipper mech
+    */
 }
 
 //test program for tuning lateral controller
