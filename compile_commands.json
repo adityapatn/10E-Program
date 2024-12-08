@@ -30,11 +30,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/selector.cpp.o",
-            "src/selector.cpp"
+            "bin/drive.cpp.o",
+            "src/drive.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/selector.cpp"
+        "file": "src/drive.cpp"
     },
     {
         "arguments": [
@@ -67,10 +67,10 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/drive.cpp.o",
-            "src/drive.cpp"
+            "bin/selector.cpp.o",
+            "src/selector.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/drive.cpp"
+        "file": "src/selector.cpp"
     }
 ]

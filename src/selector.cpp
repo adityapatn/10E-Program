@@ -7,9 +7,10 @@ class Button {
         int y;
         int width;
         int height;
+        pros::Color color;
         std::string text;
 
-        Button(int inputX, int inputY, int inputWidth, int inputHeight, std::string inputText) {
+        Button(int inputX, int inputY, int inputWidth, int inputHeight, pros::Color inputColor, std::string inputText) {
             x = inputX;
             y = inputY;
             width = inputWidth;
@@ -18,6 +19,7 @@ class Button {
         }
 
         void render() {
+
         }
 
         
