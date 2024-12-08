@@ -1,6 +1,4 @@
 #include "main.h"
-#include "pros/colors.hpp"
-#include "lemlib/util.hpp"
 #include "drive.h"
 #include "pros/adi.hpp"
 #include "pistonmechs.h"
@@ -178,47 +176,4 @@ void auton6() {
     C1.brake();
     chassis.moveToPose(0, 23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
     goalFlipper.toggle(); //activates goal flipper mech 
-}
-
-std::tuple<int, int, int, int> rect1 (0, 0, 50, 50);
-
-void draw(std::tuple<int, int, int, int> rect, pros::Color color) {
-    int x1 = get<0>(rect);
-    int y1 = get<1>(rect);
-    int x2 = get<2>(rect);
-    int y2 = get<3>(rect);
-    pros::screen::set_pen(color);
-    pros::screen::fill_rect(x1, y1, x2, y2);
-}
-
-bool check(std::tuple<int, int, int, int> rect) {
-    int x1 = get<0>(rect);
-    int y1 = get<1>(rect);
-    int x2 = get<2>(rect);
-    int y2 = get<3>(rect);
-    
-    pros::screen_touch_status_s_t status;
-    status = pros::screen::touch_status();
-    int touchX = status.x;
-    int touchY = status.y;
-
-    if ((touchX >= x1 && touchX <= x2) && (touchY >= y1 && touchY <= y2)) {
-        return true;
-    } else {
-        return false;
-    }
-}
-
-void autonSelector() {
-    
-    draw(rect1, pros::Color::red);
-
-    if (check(rect1)) {
-        team *= -1;
-        if (team == 1) {
-                draw(rect1, pros::Color::red);
-            } else {
-                draw(rect1, pros::Color::blue);
-            }
-    }
 }
