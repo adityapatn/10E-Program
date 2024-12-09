@@ -27,10 +27,11 @@ class Button {
         void render() {
             pros::screen::set_pen(color);
             pros::screen::draw_rect(x, y, x_2, y_2);
+            pros::screen::print(TEXT_MEDIUM, x, y, text.c_str());
         }
 
         bool isClicked() {
-            pros::screen_touch_status_s status;
+            pros::screen_touch_status_s_t status;
             if ((status.x > x && status.x < x_2) && (status.y > y && status.y < y_2)) {
                 return true;
             }
@@ -43,18 +44,27 @@ class Button {
 };
 
 void autonSelector() {
-    Button red_button(10, 10, 50, 50, pros::Color::red, "Red Auton");
-    Button blue_button(70, 70, 50, 50, pros::Color::blue, "Blue Auton");
+    Button redButton(10, 10, 50, 50, pros::Color::red, "Red Auton");
+    Button blueButton(70, 70, 50, 50, pros::Color::blue, "Blue Auton");
+    Button confirmButton(40, 70, 50, 50, pros::Color::green, "Confirm");
 
-    while (!red_button.isClicked() && !blue_button.isClicked()) {
+    std::string side;
+
+    while (!confirmButton.isClicked()) {
+        redButton.render();
+        blueButton.render();
+        if (redButton.isClicked()) {
+            side = "red";
+        }
+        if (blueButton.isClicked()) {
+            side = "blue";
+        }
+
+        confirmButton.render();
         pros::delay(10);
     }
+    
+    std::cout << side << std::endl;
 
     pros::screen::erase();
-
-    if (red_button.isClicked()) {
-        printf("Red button was pressed!");
-    } else {
-        printf("Blue button was pressed!");
-    }
 }
