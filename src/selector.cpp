@@ -36,6 +36,10 @@ class Button {
             }
             return false;
         }
+
+        void setColor(pros::Color newColor) {
+            color = newColor;
+        }
 };
 
 void autonSelector() {
