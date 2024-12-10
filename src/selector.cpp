@@ -1,5 +1,6 @@
 #include "main.h"
 #include "pros/screen.h"
+#include "pros/screen.hpp"
 #include <string>
 
 class Button {
@@ -11,21 +12,27 @@ class Button {
         int x_2;
         int y_2;
         pros::Color color;
+        pros::Color secondary;
         std::string text;
 
-        Button(int inputX, int inputY, int inputWidth, int inputHeight, pros::Color inputColor, std::string inputText) {
-            x = inputX;
-            y = inputY;
-            width = inputWidth;
-            height = inputHeight;
-            color = inputColor;
-            text = inputText;
+        Button(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, pros::Color secondaryColor, std::string displayText) {
+            x = leftX;
+            y = topY;
+            width = rectWidth;
+            height = rectHeight;
+            color = buttonColor;
+            text = displayText;
             x_2 = x + width;
             y_2 = y + height;
-        }        
+            secondary = secondaryColor;
+        }
 
         void render() {
-            pros::screen::set_pen(color);
+            if (!isClicked()) {
+                pros::screen::set_pen(color);
+            } else {
+                pros::screen::set_pen(secondary);
+            }
             pros::screen::draw_rect(x, y, x_2, y_2);
             pros::screen::print(TEXT_MEDIUM, x, y, text.c_str());
         }
@@ -44,9 +51,9 @@ class Button {
 };
 
 void autonSelector() {
-    Button redButton(10, 10, 50, 50, pros::Color::red, "Red Auton");
-    Button blueButton(70, 70, 50, 50, pros::Color::blue, "Blue Auton");
-    Button confirmButton(40, 70, 50, 50, pros::Color::green, "Confirm");
+    Button redButton(10, 10, 50, 50, pros::Color::red, pros::Color::light_pink, "Red Auton");
+    Button blueButton(70, 70, 50, 50, pros::Color::blue, pros::Color::light_blue, "Blue Auton");
+    Button confirmButton(40, 70, 50, 50, pros::Color::green, pros::Color::light_green, "Confirm");
 
     std::string side;
 
@@ -55,16 +62,16 @@ void autonSelector() {
         blueButton.render();
         if (redButton.isClicked()) {
             side = "red";
+            std::cout << "Changed side to red";
         }
         if (blueButton.isClicked()) {
             side = "blue";
+            std::cout << "Changed side to blue";
         }
 
         confirmButton.render();
         pros::delay(10);
     }
-    
-    std::cout << side << std::endl;
 
     pros::screen::erase();
 }
