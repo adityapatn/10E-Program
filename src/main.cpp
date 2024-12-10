@@ -3,8 +3,6 @@
 #include "auton.h"
 #include "pistonmechs.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
-#include "lemlib/util.hpp"
-#include "pros/screen.hpp"
 
 //the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
 

@@ -3,7 +3,6 @@
 #include "pros/screen.hpp"
 #include <string>
 
-
 //Button objects for the brain screen using render() method
 class Button {
     public:
@@ -52,24 +51,24 @@ class Button {
         }
 };
 
-//selector function that renders buttons until confirmation, setting variable side as a result
+//selector function that renders buttons until confirmation, setting variable alliance as a result
 void autonSelector() {
     Button redButton(10, 10, 50, 50, pros::Color::red, pros::Color::light_pink, "Red Auton");
     Button blueButton(70, 70, 50, 50, pros::Color::blue, pros::Color::light_blue, "Blue Auton");
     Button confirmButton(40, 70, 50, 50, pros::Color::green, pros::Color::light_green, "Confirm");
 
-    std::string side;
+    std::string alliance;
 
-    //while loop will continue to render all the buttons until the confirmation button is clicked, so they can be pressed as much as you want without exiting (helps prevent mistakes)
+    //while loop will continue to render all the buttons until the confirmation button is clicked, so they can be pressed as much as you want without exiting (helps prevent mistakes when selecting autonomous side)
     while (!confirmButton.isClicked()) {
         redButton.render();
         blueButton.render();
         if (redButton.isClicked()) {
-            side = "red";
+            alliance = "red";
             std::cout << "Changed side to red";
         }
         if (blueButton.isClicked()) {
-            side = "blue";
+            alliance = "blue";
             std::cout << "Changed side to blue";
         }
 
