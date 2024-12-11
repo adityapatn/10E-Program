@@ -3,14 +3,12 @@
 #include "auton.h"
 #include "pistonmechs.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
-
-//the comment on the above line makes the compiler ignore unhelpful 'unused include' file warnings
+#include "selector.h"
 
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {
 	chassis.calibrate(true);
 	rotationSensor.reset_position();
-	rotationSensor.set_reversed(true);
 	I1.set_brake_mode(MOTOR_BRAKE_COAST);
 	C1.set_brake_mode(MOTOR_BRAKE_HOLD);
 }
@@ -32,6 +30,7 @@ void autonomous() {
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
 
+	autonSelector();
 	
 	while (true) {
 		arcade();
@@ -41,7 +40,7 @@ void opcontrol() {
 
 		lemlib::Pose current = chassis.getPose();
 		
-		printf("X: %f Y: %f T: %f", current.x, current.y, current.theta);
+		//printf("X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
 		pros::delay(15); // Run for 15 ms then update
 
