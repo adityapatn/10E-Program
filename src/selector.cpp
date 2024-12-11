@@ -16,26 +16,25 @@ class Button {
         int x_2;
         int y_2;
         pros::Color color;
-        pros::Color secondary;
         std::string text;
 
-        Button(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, pros::Color secondaryColor, std::string displayText) {
+        Button(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText) {
             x = leftX;
             y = topY;
             width = rectWidth;
             height = rectHeight;
             color = buttonColor;
             text = displayText;
+
             x_2 = x + width;
             y_2 = y + height;
-            secondary = secondaryColor;
         }
 
         void render() {
             if (!isClicked()) {
                 pros::screen::set_pen(color);
             } else {
-                pros::screen::set_pen(secondary);
+                pros::screen::set_pen(pros::Color::white);
             }
             pros::screen::fill_rect(x, y, x_2, y_2);
             pros::screen::set_pen(pros::Color::white);
@@ -52,17 +51,28 @@ class Button {
             }
             return false;
         }
+};
 
-        void setColor(pros::Color newColor) {
-            color = newColor;
+//the below class should have specialized methods for switching between two colors, two display texts, and switching a state boolean
+/*
+class Switch : public Button {
+    public:
+        std::string secondColor;
+        std::string secondText;
+
+        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, pros::Color secondaryColor, std::string displayText, std::string secondaryText) {
+            Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText);
+
+
         }
 };
+*/
 
 //selector function that renders buttons until confirmation, setting variable alliance as a result
 void autonSelector() {
-    Button redButton(10, 10, 100, 50, pros::Color::red, pros::Color::light_pink, "Red Auton");
-    Button blueButton(120, 10, 100, 50, pros::Color::blue, pros::Color::light_blue, "Blue Auton");
-    Button confirmButton(65, 70, 100, 50, pros::Color::green, pros::Color::light_green, "Confirm");
+    Button redButton(10, 10, 100, 50, pros::Color::red, "Red Auton");
+    Button blueButton(120, 10, 100, 50, pros::Color::blue, "Blue Auton");
+    Button confirmButton(65, 70, 100, 50, pros::Color::green, "Confirm");
 
     std::string alliance;
 
