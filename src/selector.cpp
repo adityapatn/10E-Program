@@ -6,6 +6,8 @@
 
 //run prosv5 terminal to view terminal output
 
+//The V5 Brain screen has dimensions of 480px by 272px. The top menu bar is 32px tall, so the user available space is 480x240.
+
 //Button objects for the brain screen using render() method
 class Button {
     public:
@@ -60,7 +62,6 @@ class Button {
 };
 
 //the below class should have specialized methods for switching between two colors, two display texts, and switching a state boolean
-
 class Switch : public Button {
     public:
         pros::Color secondColor;
@@ -84,6 +85,7 @@ class Switch : public Button {
 
             if (isClicked()) {
                 state = !state;
+                std::cout << "Switched state of button";
             }
 
             if (state) {
@@ -103,7 +105,33 @@ class Switch : public Button {
         }
 };
 
+std::string alliance;
+
 //selector function that renders buttons until confirmation, setting variable alliance as a result
+void autonSelector() {
+    Switch colorSwitch(10, 10, 100, 50, pros::Color::red, "Red Alliance", pros::Color::blue, "Blue Alliance", pros::Color::white, pros::Color::white);
+    Button confirmButton(65, 70, 100, 50, pros::Color::green, "Confirm");
+
+    
+
+    //while loop will continue to render all the buttons until the confirmation button is clicked, so they can be pressed as much as you want without exiting (helps prevent mistakes when selecting autonomous side)
+    while (!confirmButton.isClicked()) {
+        colorSwitch.render();
+        confirmButton.render();
+        if (colorSwitch.state == 0) {
+            alliance = "red";
+        } else {
+            alliance = "blue";
+        }
+
+        pros::delay(10);
+    }
+
+    pros::screen::erase();
+}
+
+/*
+//deprecated selector function with separate red and blue buttons pre-Switch class implementation
 void autonSelector() {
     Button redButton(10, 10, 100, 50, pros::Color::red, "Red Auton");
     Button blueButton(120, 10, 100, 50, pros::Color::blue, "Blue Auton");
@@ -117,6 +145,7 @@ void autonSelector() {
         blueButton.render();
         confirmButton.render();
 
+        
         if (redButton.isClicked()) {
             alliance = "red";
             std::cout << "Changed side to red";
@@ -131,3 +160,4 @@ void autonSelector() {
 
     pros::screen::erase();
 }
+*/
