@@ -31,13 +31,19 @@ class Button {
         }
 
         void render() {
+            pros::Color fillColor;
+            pros::Color textColor;
             if (!isClicked()) {
-                pros::screen::set_pen(color);
+                fillColor = color;
+                textColor = pros::Color::white;
             } else {
-                pros::screen::set_pen(pros::Color::white);
+                fillColor = pros::Color::white;
+                textColor = pros::Color::black;
             }
+
+            pros::screen::set_pen(fillColor);
             pros::screen::fill_rect(x, y, x_2, y_2);
-            pros::screen::set_pen(pros::Color::white);
+            pros::screen::set_pen(textColor);
             pros::screen::print(TEXT_MEDIUM, x + 10, ((y + y_2) / 2) - 5, text.c_str());
         }
 
@@ -45,28 +51,57 @@ class Button {
             int touchX = pros::screen::touch_status().x;
             int touchY = pros::screen::touch_status().y;
             if ((touchX > x && touchX < x_2) && (touchY > y && touchY < y_2)) {
-                return true;
                 printf("X: %hd", touchX);
                 printf("Y: %hd", touchY);
+                return true;
             }
             return false;
         }
 };
 
 //the below class should have specialized methods for switching between two colors, two display texts, and switching a state boolean
-/*
+
 class Switch : public Button {
     public:
-        std::string secondColor;
+        pros::Color secondColor;
+        pros::Color firstTextColor;
+        pros::Color secondTextColor;
         std::string secondText;
+        bool state = 0;
 
-        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, pros::Color secondaryColor, std::string displayText, std::string secondaryText) {
-            Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText);
+        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText, pros::Color secondaryColor, std::string secondaryText, pros::Color primaryTextColor, pros::Color secondaryTextColor) : Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText) {
+            std::cout << "Called switch constructor";
+            secondColor = secondaryColor;
+            secondText = secondaryText;
+            firstTextColor = primaryTextColor;
+            secondTextColor = secondaryTextColor;
+        }
 
+        void render() {
+            pros::Color fillColor;
+            pros::Color textColor;
+            std::string displayText;
 
+            if (isClicked()) {
+                state = !state;
+            }
+
+            if (state) {
+                fillColor = color;
+                textColor = firstTextColor;
+                displayText = text;
+            } else {
+                fillColor = secondColor;
+                textColor = secondTextColor;
+                displayText = secondText;
+            }
+
+            pros::screen::set_pen(fillColor);
+            pros::screen::fill_rect(x, y, x_2, y_2);
+            pros::screen::set_pen(textColor);
+            pros::screen::print(TEXT_MEDIUM, x + 10, ((y + y_2) / 2) - 5, displayText.c_str());
         }
 };
-*/
 
 //selector function that renders buttons until confirmation, setting variable alliance as a result
 void autonSelector() {

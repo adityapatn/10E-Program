@@ -104,11 +104,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/selector.cpp.o",
-            "src/selector.cpp"
+            "bin/main.cpp.o",
+            "src/main.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/selector.cpp"
+        "file": "src/main.cpp"
     },
     {
         "arguments": [
@@ -141,10 +141,10 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/main.cpp.o",
-            "src/main.cpp"
+            "bin/selector.cpp.o",
+            "src/selector.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/main.cpp"
+        "file": "src/selector.cpp"
     }
 ]
