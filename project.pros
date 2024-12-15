@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "robotics-program_match",
+    "project_name": "auton_skills",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -265,8 +265,8 @@
     },
     "upload_options": {
       "description": "Version 1.0",
-      "icon": "clawbot",
-      "slot": 1
+      "icon": "ufo",
+      "slot": 2
     },
     "use_early_access": false
   }
