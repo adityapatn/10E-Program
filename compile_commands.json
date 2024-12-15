@@ -104,11 +104,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/selector.cpp.o",
-            "src/selector.cpp"
+            "bin/motormechs.cpp.o",
+            "src/motormechs.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/selector.cpp"
+        "file": "src/motormechs.cpp"
     },
     {
         "arguments": [
@@ -141,10 +141,10 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/motormechs.cpp.o",
-            "src/motormechs.cpp"
+            "bin/selector.cpp.o",
+            "src/selector.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/motormechs.cpp"
+        "file": "src/selector.cpp"
     }
 ]

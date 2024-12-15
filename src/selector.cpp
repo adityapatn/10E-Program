@@ -17,6 +17,8 @@ class Button {
         int height;
         int x_2;
         int y_2;
+        int lastTouchX;
+        int lastTouchY;
         pros::Color color;
         std::string text;
 
@@ -50,13 +52,18 @@ class Button {
         }
 
         bool isClicked() {
-            int touchX = pros::screen::touch_status().x;
-            int touchY = pros::screen::touch_status().y;
-            if ((touchX > x && touchX < x_2) && (touchY > y && touchY < y_2)) {
+            pros::screen_touch_status_s_t status;
+            status = pros::screen::touch_status();
+            int touchX = status.x;
+            int touchY = status.y;
+            
+            if ((touchX > x && touchX < x_2) && (touchY > y && touchY < y_2) && (status.touch_status != 0)) {
                 printf("X: %hd", touchX);
                 printf("Y: %hd", touchY);
                 return true;
             }
+            lastTouchX = touchX;
+            lastTouchY = touchY;
             return false;
         }
 };
@@ -66,57 +73,56 @@ class Switch : public Button {
     public:
         pros::Color secondColor;
         pros::Color firstTextColor;
-        pros::Color secondTextColor;
-        std::string secondText;
         bool state = 0;
+        std::string firstText;
+        std::string secondText;
 
-        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText, pros::Color secondaryColor, std::string secondaryText, pros::Color primaryTextColor, pros::Color secondaryTextColor) : Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText) {
+        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText, pros::Color secondaryColor, std::string secondaryText) : Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText) {
             std::cout << "Called switch constructor";
             secondColor = secondaryColor;
+            firstText = displayText;
             secondText = secondaryText;
-            firstTextColor = primaryTextColor;
-            secondTextColor = secondaryTextColor;
         }
 
         void render() {
             pros::Color fillColor;
-            pros::Color textColor;
-            std::string displayText;
+            std::string textToDisplay;
 
             if (isClicked()) {
                 state = !state;
                 std::cout << "Switched state of button";
+                pros::delay(500);
             }
 
-            if (state) {
+            if (!state) {
                 fillColor = color;
-                textColor = firstTextColor;
-                displayText = text;
+                textToDisplay = firstText;
             } else {
                 fillColor = secondColor;
-                textColor = secondTextColor;
-                displayText = secondText;
+                textToDisplay = secondText;
             }
 
             pros::screen::set_pen(fillColor);
             pros::screen::fill_rect(x, y, x_2, y_2);
-            pros::screen::set_pen(textColor);
-            pros::screen::print(TEXT_MEDIUM, x + 10, ((y + y_2) / 2) - 5, displayText.c_str());
+            pros::screen::set_pen(pros::Color::white);
+            pros::screen::print(TEXT_MEDIUM, x + 10, ((y + y_2) / 2) - 5, textToDisplay.c_str());
         }
 };
 
 std::string alliance;
+std::string side;
 
 //selector function that renders buttons until confirmation, setting variable alliance as a result
-void autonSelector() {
-    Switch colorSwitch(10, 10, 100, 50, pros::Color::red, "Red Alliance", pros::Color::blue, "Blue Alliance", pros::Color::white, pros::Color::white);
-    Button confirmButton(65, 70, 100, 50, pros::Color::green, "Confirm");
 
-    
+void autonSelector() {
+    Switch colorSwitch(10, 10, 150, 50, pros::Color::red, "Red Alliance", pros::Color::blue, "Blue Alliance");
+    Switch sideSwitch(10, 70, 150, 50, pros::Color::medium_purple, "Right Side", pros::Color::yellow, "Left Side");
+    Button confirmButton(190, 200, 100, 30, pros::Color::green, "Confirm");
 
     //while loop will continue to render all the buttons until the confirmation button is clicked, so they can be pressed as much as you want without exiting (helps prevent mistakes when selecting autonomous side)
     while (!confirmButton.isClicked()) {
         colorSwitch.render();
+        sideSwitch.render();
         confirmButton.render();
         if (colorSwitch.state == 0) {
             alliance = "red";
@@ -124,40 +130,30 @@ void autonSelector() {
             alliance = "blue";
         }
 
-        pros::delay(10);
-    }
-
-    pros::screen::erase();
-}
-
-/*
-//deprecated selector function with separate red and blue buttons pre-Switch class implementation
-void autonSelector() {
-    Button redButton(10, 10, 100, 50, pros::Color::red, "Red Auton");
-    Button blueButton(120, 10, 100, 50, pros::Color::blue, "Blue Auton");
-    Button confirmButton(65, 70, 100, 50, pros::Color::green, "Confirm");
-
-    std::string alliance;
-
-    //while loop will continue to render all the buttons until the confirmation button is clicked, so they can be pressed as much as you want without exiting (helps prevent mistakes when selecting autonomous side)
-    while (!confirmButton.isClicked()) {
-        redButton.render();
-        blueButton.render();
-        confirmButton.render();
-
-        
-        if (redButton.isClicked()) {
-            alliance = "red";
-            std::cout << "Changed side to red";
-        }
-        if (blueButton.isClicked()) {
-            alliance = "blue";
-            std::cout << "Changed side to blue";
+        if (colorSwitch.state == 0) {
+            side = "right";
+        } else {
+            side = "left";
         }
 
         pros::delay(10);
     }
 
     pros::screen::erase();
+    pros::screen::print(TEXT_MEDIUM, 1, "We are the %s alliance.", alliance);
+    pros::screen::print(TEXT_MEDIUM, 2, "We start on the %s side.", side);
 }
-*/
+
+void touchDiagnostic() {
+    while(1) {
+        pros::screen_touch_status_s_t status;
+        status = pros::screen::touch_status();
+        pros::screen::print(TEXT_MEDIUM, 1, "Touch Status (Type): %d", status.touch_status);
+        pros::screen::print(TEXT_MEDIUM, 2, "Last X: %d", status.x);
+        pros::screen::print(TEXT_MEDIUM, 3, "Last Y: %d", status.y);
+        pros::screen::print(TEXT_MEDIUM, 4, "Press Count: %d", status.press_count);
+        pros::screen::print(TEXT_MEDIUM, 5, "Release Count: %d", status.release_count);
+
+        pros::delay(20);
+    }
+}

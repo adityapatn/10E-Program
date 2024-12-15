@@ -30,6 +30,7 @@ void autonomous() {
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
 
+	//touchDiagnostic();
 	autonSelector();
 	
 	while (true) {

@@ -1,1 +1,2 @@
 void autonSelector();
+void touchDiagnostic();
