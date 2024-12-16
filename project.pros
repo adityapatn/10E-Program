@@ -265,8 +265,13 @@
     },
     "upload_options": {
       "description": "Version 1.0",
+<<<<<<< HEAD
+      "icon": "ufo",
+      "slot": 2
+=======
       "icon": "planet",
       "slot": 1
+>>>>>>> acabab63f631f2e96d740d437b342bf8dd019ded
     },
     "use_early_access": false
   }
