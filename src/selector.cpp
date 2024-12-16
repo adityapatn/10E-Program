@@ -6,7 +6,7 @@
 
 //run prosv5 terminal to view terminal output
 
-//The V5 Brain screen has dimensions of 480px by 272px. The top menu bar is 32px tall, so the user available space is 480x240.
+//The V5 Brain screen has dimensions of 480px by 272px. The top menu bar is 32px tall, so the user available space is 480x240px (starting from the left side).
 
 //Button objects for the brain screen using render() method
 class Button {
@@ -22,7 +22,7 @@ class Button {
         pros::Color color;
         std::string text;
 
-        Button(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText) {
+        Button(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText, pros::text_format_e_t textSize) {
             x = leftX;
             y = topY;
             width = rectWidth;
@@ -48,7 +48,7 @@ class Button {
             pros::screen::set_pen(fillColor);
             pros::screen::fill_rect(x, y, x_2, y_2);
             pros::screen::set_pen(textColor);
-            pros::screen::print(TEXT_MEDIUM, x + 10, ((y + y_2) / 2) - 5, text.c_str());
+            pros::screen::print(pros::E_TEXT_MEDIUM_CENTER, (x + x_2) / 2, ((y + y_2) / 2), text.c_str());
         }
 
         bool isClicked() {
@@ -77,7 +77,7 @@ class Switch : public Button {
         std::string firstText;
         std::string secondText;
 
-        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText, pros::Color secondaryColor, std::string secondaryText) : Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText) {
+        Switch(int leftX, int topY, int rectWidth, int rectHeight, pros::Color buttonColor, std::string displayText, pros::Color secondaryColor, std::string secondaryText, pros::text_format_e_t textSize) : Button(leftX, topY, rectWidth, rectHeight, buttonColor, displayText, textSize) {
             std::cout << "Called switch constructor";
             secondColor = secondaryColor;
             firstText = displayText;
@@ -115,25 +115,45 @@ std::string side;
 //selector function that renders buttons until confirmation, setting variable alliance as a result
 
 void autonSelector() {
-    Switch colorSwitch(10, 10, 150, 50, pros::Color::red, "Red Alliance", pros::Color::blue, "Blue Alliance");
-    Switch sideSwitch(10, 70, 150, 50, pros::Color::medium_purple, "Right Side", pros::Color::yellow, "Left Side");
-    Button confirmButton(190, 200, 100, 30, pros::Color::green, "Confirm");
+    Switch colorSwitch(10, 10, 150, 50, pros::Color::red, "Red Alliance", pros::Color::blue, "Blue Alliance", pros::E_TEXT_MEDIUM_CENTER);
+    Switch sideSwitch(10, 70, 150, 50, pros::Color::yellow_green, "Goal Side", pros::Color::medium_purple, "Ring Side", pros::E_TEXT_MEDIUM_CENTER);
+    Button confirmButton(190, 200, 100, 30, pros::Color::green, "Confirm", pros::E_TEXT_MEDIUM_CENTER);
+
+    //we need to add an up arrow (U+21E7), a counter in the middle of the right side, and a down arrow (U+21E9)
+    Button upArrow(360, 60, 50, 50, pros::Color::black, "\u21E7", pros::E_TEXT_LARGE_CENTER);
+    Button downArrow(360, 180, 50, 50, pros::Color::black, "\u21E9", pros::E_TEXT_LARGE_CENTER);
+
+    int autonNumber = 1;
+    int maxAutonNumber = 5; //this is the maximum number of autonomous programs we have so that we prevent the case where no autonomous function is called at all
 
     //while loop will continue to render all the buttons until the confirmation button is clicked, so they can be pressed as much as you want without exiting (helps prevent mistakes when selecting autonomous side)
     while (!confirmButton.isClicked()) {
         colorSwitch.render();
         sideSwitch.render();
         confirmButton.render();
+        upArrow.render();
+        downArrow.render();
+        pros::screen::print(pros::E_TEXT_LARGE_CENTER, 5, "%s", autonNumber);
+
+        if (upArrow.isClicked() && autonNumber < maxAutonNumber) {
+            autonNumber += 1;
+            pros::delay(500);
+        }
+        if (downArrow.isClicked() && autonNumber > 1) {
+            autonNumber -= 1;
+            pros::delay(500);
+        }
+
         if (colorSwitch.state == 0) {
             alliance = "red";
         } else {
             alliance = "blue";
         }
 
-        if (colorSwitch.state == 0) {
-            side = "right";
+        if (sideSwitch.state == 0) {
+            side = "goal";
         } else {
-            side = "left";
+            side = "ring";
         }
 
         pros::delay(10);
@@ -155,5 +175,21 @@ void touchDiagnostic() {
         pros::screen::print(TEXT_MEDIUM, 5, "Release Count: %d", status.release_count);
 
         pros::delay(20);
+    }
+}
+
+void selectAuton() {
+    if (side == "goal") {
+        if (alliance == "red") {
+            //run the red goal side auton
+        } else if (alliance == "blue") {
+            //run the blue goal side auton (multiply all the y values by negative one (headings too))
+        }
+    } else if (side == "ring") {
+        if (alliance == "red") {
+            //run the red ring side auton
+        } else if (alliance == "blue") {
+            //run the blue ring side auton (multiply all the y values by negative one (headings too))
+        }
     }
 }
