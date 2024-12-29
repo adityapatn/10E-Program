@@ -146,21 +146,19 @@ void auton3() {
     ///goalFlipper.toggle(); //activates Goal flipper mech 
     ///I1.brake(); // stops intake
 
-    chassis.moveToPose(-63,63,135,3000);
+    chassis.moveToPose(-63,63,135,3000); //change to (63, -63) from (-63,63) so we stay in our quadrant!
     //sweeper activate!!
     chassis.turnToHeading(-45,1000);
-    chassis.moveToPoint(70,70,2000);
-    goalHolder.toggle();
+    //chassis.moveToPoint(70,70,2000); //not needed
     //lady brown activate to scoring position
-    chassis.moveToPoint(0,0,3000);
+    chassis.moveToPoint(0,0,3000); 
     
-
     
 }
 
 //red auton ring side
 void auton4() {
-    chassis.setPose(-32,64.5,180);
+    chassis.setPose(-32, -64.5,180); //negative 64.5 so that we start on red ring side :)
     chassis.moveToPoint(-32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(220, 1000);
     chassis.moveToPoint(-27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -205,7 +203,7 @@ void auton5() {
 
 //match auton for blue goal side
 void auton6() {
-    chassis.setPose(start);
+    chassis.setPose(32, 64.5, 180); //made y coordinate positive so it's in correct quadrant
     chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(40, 1000);
     chassis.moveToPoint(27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
