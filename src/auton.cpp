@@ -146,10 +146,10 @@ void auton3() {
     ///goalFlipper.toggle(); //activates Goal flipper mech 
     ///I1.brake(); // stops intake
 
-    chassis.moveToPose(-63,63,135,3000);
+    chassis.moveToPose(63,-63,135,3000);
     //sweeper activate!!
     chassis.turnToHeading(-45,1000);
-    chassis.moveToPoint(70,70,2000);
+    //chassis.moveToPoint(70,70,2000);
     goalHolder.toggle();
     //lady brown activate to scoring position
     chassis.moveToPoint(0,0,3000);
@@ -160,7 +160,7 @@ void auton3() {
 
 //red auton ring side
 void auton4() {
-    chassis.setPose(-32,64.5,180);
+    chassis.setPose(-32,-64.5,180);
     chassis.moveToPoint(-32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(220, 1000);
     chassis.moveToPoint(-27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -205,7 +205,7 @@ void auton5() {
 
 //match auton for blue goal side
 void auton6() {
-    chassis.setPose(start);
+    chassis.setPose(32, 64.5, 180);
     chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(40, 1000);
     chassis.moveToPoint(27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -236,4 +236,43 @@ void auton6() {
     C1.brake();
     chassis.moveToPose(0, 23, 0, 5000); //tells the robot to go to (0,-30) taking 0.5 seconds
     goalFlipper.toggle(); //activates goal flipper mech 
+}
+
+//blue auton ring side
+void auton7() {
+    chassis.setPose(-32,64.5,180);
+    chassis.moveToPoint(-32, 39.5, 1000,{.forwards = false}, true);
+    chassis.turnToHeading(220, 1000);
+    chassis.moveToPoint(-27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
+    pros::delay(1000);
+    goalHolder.toggle();
+    C1.move_velocity(200);
+    pros::delay(1000);
+    C1.brake();
+    chassis.turnToHeading(-80,1500);
+    chassis.moveToPoint(-47,24,1000);
+    chassis.turnToHeading(10,1000);
+    chassis.moveToPoint(-46,10,1000);
+    pros::delay(10);
+    I1.move_velocity(400);
+    C1.move_velocity(600);
+    pros::delay(1000);
+    chassis.turnToHeading(-45,1000);
+    pros::delay(1000);
+    chassis.moveToPoint(-42,14,1000,{.forwards = false, .maxSpeed = 300}, true);
+    //AH variable intake
+    chassis.turnToHeading(130,1000);
+    chassis.moveToPoint(0,50,1000);
+    pros::delay(1000);
+    I1.brake();
+    chassis.turnToHeading(105,500);
+    chassis.moveToPoint(56,65,2000);
+    C1.brake();
+    //sweeper 
+    chassis.turnToHeading(-75,1000);
+    chassis.moveToPoint(60,66.07,500,{.forwards = false});
+    goalHolder.toggle();
+    chassis.turnToHeading(-42.70884,500);
+    //lady brown
+    chassis.moveToPoint(0,0,5000);
 }
