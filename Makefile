@@ -12,9 +12,6 @@ BINDIR=$(ROOT)/bin
 SRCDIR=$(ROOT)/src
 INCDIR=$(ROOT)/include
 
-# Add the include path for your headers
-INCDIR += /Users/aditya/Documents/_Personal/Robotics/10E-Program/include
-
 WARNFLAGS+=
 EXTRA_CFLAGS=
 EXTRA_CXXFLAGS=
