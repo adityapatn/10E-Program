@@ -12,9 +12,15 @@ BINDIR=$(ROOT)/bin
 SRCDIR=$(ROOT)/src
 INCDIR=$(ROOT)/include
 
+# Add the include path for your headers
+INCDIR += /Users/aditya/Documents/_Personal/Robotics/10E-Program/include
+
 WARNFLAGS+=
 EXTRA_CFLAGS=
 EXTRA_CXXFLAGS=
+
+# Add the include directories to the compiler flags
+CXXFLAGS += -I$(INCDIR)
 
 # Set to 1 to enable hot/cold linking
 USE_PACKAGE:=1

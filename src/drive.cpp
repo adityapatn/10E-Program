@@ -1,9 +1,4 @@
 #include "main.h"
-#include "math.h"
-#include "lemlib/chassis/trackingWheel.hpp"
-#include "lemlib/chassis/chassis.hpp"
-
-//fully working ports: 8, 9, 10, 12, 14, 15, 16, 17, 18, 19, 20, 21,
 
 signed char R1port = 18;
 signed char R2port = 10;

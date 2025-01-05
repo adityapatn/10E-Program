@@ -1,6 +1,5 @@
 #include "main.h"
 #include "drive.h"
-#include "pros/adi.hpp"
 #include "pistonmechs.h"
 #include "motormechs.h"
 #include "lemlib/chassis/chassis.hpp"

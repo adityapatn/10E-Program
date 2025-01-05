@@ -2,8 +2,8 @@
 #include "drive.h"
 #include "auton.h"
 #include "pistonmechs.h"
-#include "lemlib/api.hpp" // IWYU pragma: keep
 #include "selector.h"
+#include "motormechs.h"
 
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {

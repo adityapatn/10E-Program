@@ -1,7 +1,4 @@
 #include "main.h"
-#include "pros/colors.hpp"
-#include "pros/screen.h"
-#include "pros/screen.hpp"
 #include <string>
 
 //run prosv5 terminal to view terminal output

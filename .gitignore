@@ -38,5 +38,4 @@ bin/
 .d/
 compile_commands.json
 c_cpp_properties.json
-.gitignore
 build/
