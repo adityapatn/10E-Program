@@ -1,4 +1,4 @@
-#include "pros/adi.hpp"
+#include "main.h"
 
 extern pros::adi::Pneumatics goalHolder;
 extern pros::adi::Pneumatics goalFlipper;
