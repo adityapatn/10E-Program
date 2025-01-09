@@ -1,19 +1,19 @@
 #include "main.h"
 
 signed char R1port = 11;
-signed char R2port = 13;
+signed char R2port = -13;
 signed char R3port = 12;
 
 signed char L1port = -16;
-signed char L2port = -3;
-signed char L3port = -1;
+signed char L2port = 3;
+signed char L3port = 1;
 
 pros::IMU imu (11);
 
 //correct ports as of 11/15/24
 
 float wheelDiameter = lemlib::Omniwheel::NEW_325;
-float wheelTravel = M_PI;
+float wheelTravel = M_PI * wheelDiameter;
 float trackWidth = 13.685;
 float wheelBase = 10.5;
 int driveSpeed = 450; //in rpm
@@ -85,8 +85,8 @@ lemlib::Chassis chassis (drivetrain, lateral_controller, angular_controller, sen
 
 void arcade() {
 
-	int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-	int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
+	int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+	int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 	chassis.arcade(leftY, // throttle
 					rightX, // steer
 					true, // enable drive curves

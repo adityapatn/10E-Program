@@ -29,6 +29,19 @@ void setArmTarget(int x) {
 }
 
 void runArm() {
+	if (controller.get_digital(DIGITAL_UP)) {
+		A1.move_velocity(50); // This is 600 because it's a 600rpm motor
+	}
+	else if (controller.get_digital(DIGITAL_DOWN)) {
+		A1.move_velocity(-50);
+	}
+	else {
+		A1.brake();
+	}
+}
+
+/*
+void runArm() {
 	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());	
 	pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
 
@@ -56,3 +69,4 @@ void runArm() {
 		A1.move_velocity(-50);
 	}
 }
+*/
