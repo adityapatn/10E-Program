@@ -163,18 +163,17 @@ void auton3() {
     chassis.moveToPose(63,-63,135,3000);
     //sweeper activate!!
     chassis.turnToHeading(-45,1000);
-    //chassis.moveToPoint(70,70,2000);
+    chassis.moveToPoint(70,70,2000);
     goalHolder.toggle();
     //lady brown activate to scoring position
-    chassis.moveToPoint(0,0,3000);
+    chassis.moveToPoint(0,0,3000); 
     
-
     
 }
 
 //red auton ring side
 void auton4() {
-    chassis.setPose(-32,-64.5,180);
+    chassis.setPose(-32,64.5,180);
     chassis.moveToPoint(-32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(220, 1000);
     chassis.moveToPoint(-27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -219,7 +218,7 @@ void auton5() {
 
 //match auton for blue goal side
 void auton6() {
-    chassis.setPose(32, 64.5, 180);
+    chassis.setPose(start);
     chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(40, 1000);
     chassis.moveToPoint(27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
