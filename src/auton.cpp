@@ -24,12 +24,15 @@ void auton1() {
     C1.brake();
     chassis.turnToHeading(180, 5000);
     goalHolder.toggle();
-    chassis.turnToHeading(45, 5000);
+    chassis.moveToPose(60, -60, 135, 10000);
+    chassis.turnToPoint(-5, -55, 10000);
     chassis.moveToPose(-5, -55, -90, 10000, {.forwards = false});
     chassis.moveToPoint(0, -55, 10000);
     chassis.turnToHeading(0, 5000);
     chassis.moveToPoint(0, -64.5, 10000, {.forwards = false});
     chassis.moveToPoint(0, -29, 10000);
+
+
 }
 
 // skills auton
