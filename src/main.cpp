@@ -41,7 +41,7 @@ void opcontrol() {
 
 		lemlib::Pose current = chassis.getPose();
 		
-		//printf("X: %f Y: %f T: %f", current.x, current.y, current.theta);
+		printf("X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
 		pros::delay(15); // Run for 15 ms then update
 

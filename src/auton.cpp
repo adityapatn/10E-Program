@@ -4,22 +4,37 @@
 #include "motormechs.h"
 #include "lemlib/chassis/chassis.hpp"
 
-lemlib::Pose start(32, -64.5, 180);
-
 int team = 1; //1 for red, -1 for blue
 int side = 1; //1 for right side of alliance line, -1 for left
 
-/*
-The robot starting position is (32, -64.5) on a field centered at (0, 0) where each unit corresponds to one inch.
+//The robot starting position is (32, -64.5) on a field centered at (0, 0) where each unit corresponds to one inch.
 
-*/
-
+//new red goal side autonomous
 void auton1() {
+    chassis.setPose(32, -63, 0);
+    chassis.moveToPoint(32, -37.9);
+    chassis.turnToHeading(180);
+    chassis.moveToPose(27, 28.3, -30, {.isForwards = false});
+    goalHolder.toggle();
+    I1.move_velocity(200);
+    C1.move_velocity(200);
+    chassis.moveToPose(54.1, -23.7, 80);
+    pros::delay(3000);
+    I1.brake();
+    C1.brake();
+    chassis.turnToHeading(180);
+    goalHolder.toggle();
+    chassis.turnToHeading(45);
+    chassis.moveToPose(-5, -55, -90, {.isForwards = false});
+    chassis.moveToPoint(0, -55);
+    chassis.turnToHeading(0);
+    chassis.moveToPoint(0, -64.5, {.isForwards = false});
+    chassis.moveToPoint(0, -29);
 }
 
 // skills auton
 
-// this skills auton is divided into 4 parts for the fur mobile goals in 4 different corners
+// this skills auton is divided into 4 parts for the four mobile goals in 4 different corners
 void auton2() {
     // part 1 
     chassis.setPose(0,-66.6,0);
@@ -93,7 +108,7 @@ void auton2() {
 
 //working auton for red goal side
 void auton3() {
-    chassis.setPose(start);
+    chassis.setPose(32, -64.5, 180);
     chassis.moveToPoint(32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(140, 1000);
     chassis.moveToPoint(27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -198,7 +213,7 @@ void auton4() {
 
 //test program for tuning angular controller
 void auton5() {
-    chassis.setPose(start);
+    chassis.setPose(0, 0, 0);
     chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
 }
 
