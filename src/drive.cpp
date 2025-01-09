@@ -1,14 +1,14 @@
 #include "main.h"
 
-signed char R1port = 18;
-signed char R2port = 10;
-signed char R3port = 14;
+signed char R1port = 11;
+signed char R2port = 13;
+signed char R3port = 12;
 
-signed char L1port = -8;
-signed char L2port = -15;
-signed char L3port = -19;
+signed char L1port = -16;
+signed char L2port = -3;
+signed char L3port = -1;
 
-pros::IMU imu (16);
+pros::IMU imu (11);
 
 //correct ports as of 11/15/24
 

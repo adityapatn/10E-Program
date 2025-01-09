@@ -1,9 +1,10 @@
 #include "main.h"
 
-pros::Motor I1 (9, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees); //intake motor
-pros::Motor C1 (12, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees); //conveyor belt motor
+pros::Motor I1 (20, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees); //intake motor
+pros::Motor C1 (17, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees); //conveyor belt motor
+pros::Motor L1 (19, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 
-pros::Rotation rotationSensor (14); //the rotation sensor connected to the 36-tooth gear on the descore mechanism
+pros::Rotation rotationSensor (18); //the rotation sensor connected to the 36-tooth gear on the descore mechanism
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
@@ -17,5 +18,41 @@ void runIntake() {
 	else {
 		I1.move_velocity(0);
 		C1.move_velocity(0);
+	}
+}
+
+int target = 0; //the target rotation sensor position, in ticks
+int margin = 750; //the margin of error allowable, in ticks, where the arm motor will not try to approach the target further
+
+void setArmTarget(int x) {
+	target = x;
+}
+
+void runArm() {
+	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());	
+	pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
+
+	//setting the target based on controller input
+	if (controller.get_digital_new_press(DIGITAL_DOWN)) {
+		target = 0;
+	}
+	if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
+		target = 13000;
+	}
+	if (controller.get_digital_new_press(DIGITAL_Y)) {
+		target = 98000;
+	}
+
+	//moving the descore motor based on target and position
+	if (rotationSensor.get_position() > target - margin && rotationSensor.get_position() < target + margin) {
+		//we are within the acceptable range, do nothing
+		L1.brake();
+	} else if (rotationSensor.get_position() < target) {
+		//we need to move upward
+		L1.move_velocity(50);
+		
+	} else {
+		//we know we need to move downward
+		L1.move_velocity(-50);
 	}
 }

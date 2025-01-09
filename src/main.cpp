@@ -11,6 +11,7 @@ void initialize() {
 	rotationSensor.reset_position();
 	I1.set_brake_mode(MOTOR_BRAKE_COAST);
 	C1.set_brake_mode(MOTOR_BRAKE_HOLD);
+	L1.set_brake_mode(MOTOR_BRAKE_HOLD);
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
@@ -38,6 +39,7 @@ void opcontrol() {
 		runIntake();
 		toggleFlipper();
 		toggleHolder();
+		runArm();
 
 		lemlib::Pose current = chassis.getPose();
 		
