@@ -32,7 +32,7 @@ void autonomous() {
 void opcontrol() {
 
 	//touchDiagnostic();
-	autonSelector();
+	//autonSelector();
 	
 	while (true) {
 		arcade();
