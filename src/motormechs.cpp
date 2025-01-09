@@ -2,7 +2,7 @@
 
 pros::Motor I1 (20, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees); //intake motor
 pros::Motor C1 (17, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees); //conveyor belt motor
-pros::Motor L1 (19, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
+pros::Motor A1 (19, pros::v5::MotorGears::green, pros::v5::MotorUnits::degrees);
 
 pros::Rotation rotationSensor (18); //the rotation sensor connected to the 36-tooth gear on the descore mechanism
 
@@ -46,13 +46,13 @@ void runArm() {
 	//moving the descore motor based on target and position
 	if (rotationSensor.get_position() > target - margin && rotationSensor.get_position() < target + margin) {
 		//we are within the acceptable range, do nothing
-		L1.brake();
+		A1.brake();
 	} else if (rotationSensor.get_position() < target) {
 		//we need to move upward
-		L1.move_velocity(50);
+		A1.move_velocity(50);
 		
 	} else {
 		//we know we need to move downward
-		L1.move_velocity(-50);
+		A1.move_velocity(-50);
 	}
 }
