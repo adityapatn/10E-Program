@@ -12,24 +12,24 @@ int side = 1; //1 for right side of alliance line, -1 for left
 //new red goal side autonomous
 void auton1() {
     chassis.setPose(32, -63, 0);
-    chassis.moveToPoint(32, -37.9);
-    chassis.turnToHeading(180);
-    chassis.moveToPose(27, 28.3, -30, {.isForwards = false});
+    chassis.moveToPoint(32, -37.9, 10000);
+    chassis.turnToHeading(180, 5000);
+    chassis.moveToPose(27, 28.3, -30, 10000, {.forwards = false});
     goalHolder.toggle();
     I1.move_velocity(200);
     C1.move_velocity(200);
-    chassis.moveToPose(54.1, -23.7, 80);
+    chassis.moveToPose(54.1, -23.7, 80, 10000);
     pros::delay(3000);
     I1.brake();
     C1.brake();
-    chassis.turnToHeading(180);
+    chassis.turnToHeading(180, 5000);
     goalHolder.toggle();
-    chassis.turnToHeading(45);
-    chassis.moveToPose(-5, -55, -90, {.isForwards = false});
-    chassis.moveToPoint(0, -55);
-    chassis.turnToHeading(0);
-    chassis.moveToPoint(0, -64.5, {.isForwards = false});
-    chassis.moveToPoint(0, -29);
+    chassis.turnToHeading(45, 5000);
+    chassis.moveToPose(-5, -55, -90, 10000, {.forwards = false});
+    chassis.moveToPoint(0, -55, 10000);
+    chassis.turnToHeading(0, 5000);
+    chassis.moveToPoint(0, -64.5, 10000, {.forwards = false});
+    chassis.moveToPoint(0, -29, 10000);
 }
 
 // skills auton
@@ -218,7 +218,7 @@ void auton5() {
 
 //match auton for blue goal side
 void auton6() {
-    chassis.setPose(start);
+    chassis.setPose(32,64.5,180);
     chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(40, 1000);
     chassis.moveToPoint(27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
