@@ -14,8 +14,6 @@ class Button {
         int height;
         int x_2;
         int y_2;
-        int lastTouchX;
-        int lastTouchY;
         pros::Color color;
         std::string text;
 
@@ -59,8 +57,6 @@ class Button {
                 printf("Y: %hd", touchY);
                 return true;
             }
-            lastTouchX = touchX;
-            lastTouchY = touchY;
             return false;
         }
 };
