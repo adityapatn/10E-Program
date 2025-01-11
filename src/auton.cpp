@@ -215,6 +215,7 @@ void auton4() {
 void auton5() {
     chassis.setPose(0, 0, 0);
     chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
+    chassis.moveToPoint(0,24,1000);
 }
 
 //match auton for blue goal side
@@ -289,4 +290,9 @@ void auton7() {
     chassis.turnToHeading(-42.70884,500);
     //lady brown
     chassis.moveToPoint(0,0,5000);
+}
+
+void auton8() {
+    chassis.setPose(0, 0, 45);
+    chassis.moveToPoint(30, 30, 2000);
 }

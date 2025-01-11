@@ -25,7 +25,13 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-	auton5();
+	//auton8();
+	chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, -36, 2000,{.forwards = false});
+	goalHolder.toggle();
+	I1.move_velocity(200);
+	pros::delay(5000);
+	I1.brake();
 }
 
 //runs operator control, restarts if robot is re-enabled
