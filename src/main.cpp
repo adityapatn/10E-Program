@@ -42,9 +42,9 @@ void opcontrol() {
 		runArm();
 		liftIntake();
 
-		lemlib::Pose current = chassis.getPose();
+		//lemlib::Pose current = chassis.getPose();
 		
-		pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
+		//pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
 		pros::delay(15); // Run for 15 ms then update
 

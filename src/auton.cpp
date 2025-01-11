@@ -4,8 +4,8 @@
 #include "motormechs.h"
 #include "lemlib/chassis/chassis.hpp"
 
-int team = 1; //1 for red, -1 for blue
-int side = 1; //1 for right side of alliance line, -1 for left
+//int team = 1; //1 for red, -1 for blue
+//int side = 1; //1 for right side of alliance line, -1 for left
 
 //The robot starting position is (32, -64.5) on a field centered at (0, 0) where each unit corresponds to one inch.
 
