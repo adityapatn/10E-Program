@@ -1,8 +1,8 @@
 #include "main.h"
 
-signed char R1port = 11;
-signed char R2port = -13;
-signed char R3port = 12;
+signed char R1port = 13;
+signed char R2port = -14;
+signed char R3port = -12;
 
 signed char L1port = -16;
 signed char L2port = 3;
@@ -39,14 +39,14 @@ lemlib::Drivetrain drivetrain(&left_motors, // left motor group
 );
 
 // lateral PID controller
-lemlib::ControllerSettings lateral_controller (10, // proportional gain (kP) 15
+lemlib::ControllerSettings lateral_controller (15, // proportional gain (kP) 15
                                               0, // integral gain (kI) 0
-                                              0, // derivative gain (kD) 3
-                                              0, // anti windup 3
+                                              3, // derivative gain (kD) 3
+                                              3, // anti windup 3
                                               1, // small error range, in inches 1
-                                              0, // small error range timeout, in milliseconds 100
-                                              0, // large error range, in inches 3 
-                                              0, // large error range timeout, in milliseconds 500
+                                              100, // small error range timeout, in milliseconds 100
+                                              1, // large error range, in inches 3 
+                                              500, // large error range timeout, in milliseconds 500
                                               0 // maximum acceleration (slew)
 );
 
@@ -70,13 +70,13 @@ lemlib::OdomSensors sensors(nullptr, // no vertical tracking wheel, set to nullp
 
 // input curve for throttle input during driver control
 lemlib::ExpoDriveCurve throttle_curve(7, // joystick deadband out of 127
-                                     10, // minimum power output needed for drivetrain to move, out of 127
+                                     30, // minimum power output needed for drivetrain to move, out of 127
                                      1.019 // expo curve gain
 );
 
 // input curve for steer input during driver control
 lemlib::ExpoDriveCurve steer_curve(7, // joystick deadband out of 127
-                                  10, // minimum power output needed for drivetrain to move, out of 127
+                                  30, // minimum power output needed for drivetrain to move, out of 127
                                   1.019 // expo curve gain
 );
 
@@ -87,8 +87,8 @@ void arcade() {
 
 	int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
 	int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-	chassis.arcade(leftY, // throttle
-					rightX, // steer
+	chassis.arcade(rightX, // throttle
+					leftY, // steer
 					true, // enable drive curves
 					0.75 // slightly prioritize steering
 	);

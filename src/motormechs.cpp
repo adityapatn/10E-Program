@@ -22,12 +22,14 @@ void runIntake() {
 }
 
 int target = 0; //the target rotation sensor position, in ticks
-int margin = 750; //the margin of error allowable, in ticks, where the arm motor will not try to approach the target further
+int margin = 500; //the margin of error allowable, in ticks, where the arm motor will not try to approach the target further
 
 void setArmTarget(int x) {
 	target = x;
 }
 
+/*
+//Driver-controlled lady brown
 void runArm() {
 	if (controller.get_digital(DIGITAL_UP)) {
 		A1.move_velocity(50); // This is 600 because it's a 600rpm motor
@@ -38,9 +40,10 @@ void runArm() {
 	else {
 		A1.brake();
 	}
-}
+}\
+*/
 
-/*
+//Robot-controlled lady brown
 void runArm() {
 	//pros::screen::print(TEXT_MEDIUM, 3, "Angle: %d centidegrees \n", rotationSensor.get_angle());	
 	pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
@@ -50,10 +53,10 @@ void runArm() {
 		target = 0;
 	}
 	if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
-		target = 13000;
+		target = 2800;
 	}
 	if (controller.get_digital_new_press(DIGITAL_Y)) {
-		target = 98000;
+		target = 12600;
 	}
 
 	//moving the descore motor based on target and position
@@ -69,4 +72,3 @@ void runArm() {
 		A1.move_velocity(-50);
 	}
 }
-*/

@@ -40,10 +40,11 @@ void opcontrol() {
 		toggleFlipper();
 		toggleHolder();
 		runArm();
+		liftIntake();
 
 		lemlib::Pose current = chassis.getPose();
 		
-		printf("X: %f Y: %f T: %f", current.x, current.y, current.theta);
+		pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
 		pros::delay(15); // Run for 15 ms then update
 
