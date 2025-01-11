@@ -16,7 +16,6 @@ float wheelDiameter = lemlib::Omniwheel::NEW_325;
 float wheelTravel = M_PI * wheelDiameter;
 float trackWidth = 13.685;
 float wheelBase = 10.5;
-int driveSpeed = 450; //in rpm
 
 pros::Motor R1 (R1port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor R2 (R2port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
