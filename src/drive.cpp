@@ -40,20 +40,20 @@ lemlib::Drivetrain drivetrain(&left_motors, // left motor group
 
 // lateral PID controller
 lemlib::ControllerSettings lateral_controller (10, // proportional gain (kP) 15
-                                              0, // integral gain (kI)
-                                              3, // derivative gain (kD) The 3
-                                              3, // anti windup3
+                                              0, // integral gain (kI) 0
+                                              0, // derivative gain (kD) 3
+                                              0, // anti windup 3
                                               1, // small error range, in inches 1
-                                              100, // small error range timeout, in milliseconds 100
-                                              3, // large error range, in inches 3 
-                                              500, // large error range timeout, in milliseconds500
+                                              0, // small error range timeout, in milliseconds 100
+                                              0, // large error range, in inches 3 
+                                              0, // large error range timeout, in milliseconds 500
                                               0 // maximum acceleration (slew)
 );
 
 // angular PID controller
-lemlib::ControllerSettings angular_controller (1.7, // proportional gain (kP) 2
-                                              4, // integral gain (kI)
-                                              8.5, // derivative gain (kD) 10
+lemlib::ControllerSettings angular_controller (1.7, // proportional gain (kP) 1.7
+                                              4, // integral gain (kI) 4
+                                              8.5, // derivative gain (kD) 8.5
                                               3, // anti windup 3
                                               1, // small error range, in degrees 1 
                                               100, // small error range timeout, in milliseconds 100
