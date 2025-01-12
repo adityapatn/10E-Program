@@ -25,13 +25,8 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-	//auton8();
-	chassis.setPose(0, 0, 0);
-    chassis.moveToPoint(0, -36, 2000,{.forwards = false});
-	goalHolder.toggle();
-	I1.move_velocity(200);
-	pros::delay(5000);
-	I1.brake();
+	
+	auton9();
 }
 
 //runs operator control, restarts if robot is re-enabled
@@ -48,9 +43,9 @@ void opcontrol() {
 		runArm();
 		liftIntake();
 
-		//lemlib::Pose current = chassis.getPose();
+		lemlib::Pose current = chassis.getPose();
 		
-		//pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
+		pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
 		pros::delay(15); // Run for 15 ms then update
 

@@ -296,3 +296,13 @@ void auton8() {
     chassis.setPose(0, 0, 45);
     chassis.moveToPoint(30, 30, 2000);
 }
+
+void auton9() {
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, -36, 2000,{.forwards = false});
+	
+	goalHolder.toggle();
+	I1.move_velocity(200);
+	pros::delay(5000);
+	I1.brake();
+}
