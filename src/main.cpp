@@ -36,6 +36,8 @@ void opcontrol() {
 	//autonSelector();
 	
 	while (true) {
+		pros::screen::erase();
+
 		arcade();
 		runIntake();
 		toggleFlipper();
@@ -47,7 +49,7 @@ void opcontrol() {
 		
 		pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
-		pros::delay(15); // Run for 15 ms then update
+		pros::delay(10); // Run for 10 ms then update
 
 	}
 }

@@ -142,11 +142,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/auton.cpp.o",
-            "src/auton.cpp"
+            "bin/pistonmechs.cpp.o",
+            "src/pistonmechs.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/auton.cpp"
+        "file": "src/pistonmechs.cpp"
     },
     {
         "arguments": [
@@ -179,11 +179,11 @@
             "-funwind-tables",
             "--std=gnu++20",
             "-o",
-            "bin/pistonmechs.cpp.o",
-            "src/pistonmechs.cpp"
+            "bin/auton.cpp.o",
+            "src/auton.cpp"
         ],
         "directory": "/Users/aditya/Documents/_Personal/Robotics/10E-Program",
-        "file": "src/pistonmechs.cpp"
+        "file": "src/auton.cpp"
     },
     {
         "arguments": [
