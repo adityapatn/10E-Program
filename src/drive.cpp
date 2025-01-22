@@ -28,6 +28,12 @@ pros::Motor L3 (L3port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degree
 pros::MotorGroup right_motors ({R1port, R2port, R3port}); // Creates a motor group that takes R1-3ports as parameters
 pros::MotorGroup left_motors ({L1port, L2port, L3port});  // Creates a motor group that takes L1-3ports as parameters
 
+pros::Rotation horizontalEncoder(17); //The V5 port for the rotation sensor on the horizontal tracking wheel
+pros::Rotation verticalEncoder(2); //The V5 port for the rotation sensor on the vertical tracking wheel
+
+lemlib::TrackingWheel horizontalTrackingWheel (&horizontalEncoder, lemlib::Omniwheel::NEW_275, 1); //encoder, diameter, gear ratio
+lemlib::TrackingWheel verticalTrackingWheel (&verticalEncoder, lemlib::Omniwheel::NEW_275, 1); //encoder, diameter, gear ratio
+
 lemlib::Drivetrain drivetrain(
     &left_motors, // left motor group
     &right_motors, // right motor group
@@ -64,9 +70,9 @@ lemlib::ControllerSettings angular_controller (
 );
 
 lemlib::OdomSensors sensors(
-    nullptr, // no vertical tracking wheel, set to nullptr
+    &verticalTrackingWheel, // vertical tracking wheel
     nullptr, // no second vertical tracking wheel, set to nullptr
-    nullptr, // no horizontal tracking wheels, set to nullptr
+    &horizontalTrackingWheel, // horizontal tracking wheel
     nullptr, // no second horizontal tracking wheel, set to nullptr
     &imu); // IMU
 
