@@ -71,9 +71,9 @@ lemlib::ControllerSettings angular_controller (
 );
 
 lemlib::OdomSensors sensors(
-    &verticalTrackingWheel, // vertical tracking wheel
+    nullptr, // vertical tracking wheel
     nullptr, // no second vertical tracking wheel, set to nullptr
-    &horizontalTrackingWheel, // horizontal tracking wheel
+    nullptr, // horizontal tracking wheel
     nullptr, // no second horizontal tracking wheel, set to nullptr
     &imu); // IMU
 
