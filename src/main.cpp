@@ -7,7 +7,7 @@
 
 //runs as soon as the program is started, blocks all other competition modes
 void initialize() {
-	chassis.calibrate(true);
+	chassis.calibrate();
 	rotationSensor.reset_position();
 	I1.set_brake_mode(MOTOR_BRAKE_COAST);
 	C1.set_brake_mode(MOTOR_BRAKE_HOLD);
@@ -39,9 +39,6 @@ void autonomous() {
 
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
-
-	//touchDiagnostic();
-	//autonSelector();
 	
 	while (true) {
 		pros::screen::erase();
@@ -59,6 +56,5 @@ void opcontrol() {
 		controller.print(0, 0, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
 
 		pros::delay(10); // Run for 10 ms then update
-
 	}
 }
