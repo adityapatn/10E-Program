@@ -21,14 +21,6 @@ void initialize() {
 	I1.set_brake_mode(MOTOR_BRAKE_HOLD);
 	C1.set_brake_mode(MOTOR_BRAKE_HOLD);
 	A1.set_brake_mode(MOTOR_BRAKE_HOLD);
-	
-	/*
-	pros::lcd::initialize(); // initialize brain screen
-    while (true) { // infinite loop
-        pros::lcd::print(1, "Rotation Sensor: %i", rotation_sensor.get_position());
-        pros::delay(10); // delay to save resources. DO NOT REMOVE
-    }
-	*/
 }
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
