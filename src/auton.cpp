@@ -214,8 +214,8 @@ void auton4() {
 //test program for tuning angular controller
 void auton5() {
     chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
-    chassis.moveToPoint(0,24,1000);
+    chassis.turnToHeading(90, 20000);
+    //chassis.moveToPoint(0,24,1000);
 }
 
 //match auton for blue goal side
@@ -292,9 +292,10 @@ void auton7() {
     chassis.moveToPoint(0,0,5000);
 }
 
+//lateral PID tuning autonomous program
 void auton8() {
-    chassis.setPose(0, 0, 45);
-    chassis.moveToPoint(30, 30, 2000);
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, 24, 20000);
 }
 
 void auton9() {
