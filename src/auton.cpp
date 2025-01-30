@@ -199,8 +199,8 @@ void auton4() {
 
 //test program for tuning angular controller
 void auton5() {
-    chassis.setPose(start);
-    chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
+    chassis.setPose(0,0,0);
+    chassis.moveToPoint(0,24,1234,{.forwards = false});
 }
 
 //match auton for blue goal side
