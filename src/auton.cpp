@@ -1,26 +1,41 @@
 #include "main.h"
 #include "drive.h"
-#include "pros/adi.hpp"
 #include "pistonmechs.h"
 #include "motormechs.h"
 #include "lemlib/chassis/chassis.hpp"
 
-lemlib::Pose start(32, -64.5, 180);
+//int team = 1; //1 for red, -1 for blue
+//int side = 1; //1 for right side of alliance line, -1 for left
 
-int team = 1; //1 for red, -1 for blue
-int side = 1; //1 for right side of alliance line, -1 for left
+//The robot starting position is (32, -64.5) on a field centered at (0, 0) where each unit corresponds to one inch.
 
-/*
-The robot starting position is (32, -64.5) on a field centered at (0, 0) where each unit corresponds to one inch.
-
-*/
-
+//new red goal side autonomous
 void auton1() {
+    chassis.setPose(32, -63, 0);
+    chassis.moveToPoint(32, -37.9, 10000);
+    chassis.turnToHeading(180, 5000);
+    chassis.moveToPose(27, 28.3, -30, 10000, {.forwards = false});
+    goalHolder.toggle();
+    I1.move_velocity(200);
+    C1.move_velocity(200);
+    chassis.moveToPose(54.1, -23.7, 80, 10000);
+    pros::delay(3000);
+    I1.brake();
+    C1.brake();
+    chassis.turnToHeading(180, 5000);
+    goalHolder.toggle();
+    chassis.moveToPose(60, -60, 135, 10000);
+    chassis.turnToPoint(-5, -55, 10000);
+    chassis.moveToPose(-5, -55, -90, 10000, {.forwards = false});
+    chassis.moveToPoint(0, -55, 10000);
+    chassis.turnToHeading(0, 5000);
+    chassis.moveToPoint(0, -64.5, 10000, {.forwards = false});
+    chassis.moveToPoint(0, -29, 10000);
 }
 
 // skills auton
 
-// this skills auton is divided into 4 parts for the fur mobile goals in 4 different corners
+// this skills auton is divided into 4 parts for the four mobile goals in 4 different corners
 void auton2() {
     // part 1 
     chassis.setPose(0,-66.6,0);
@@ -94,7 +109,7 @@ void auton2() {
 
 //working auton for red goal side
 void auton3() {
-    chassis.setPose(start);
+    chassis.setPose(32, -64.5, 180);
     chassis.moveToPoint(32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(140, 1000);
     chassis.moveToPoint(27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -149,18 +164,17 @@ void auton3() {
     chassis.moveToPose(63,-63,135,3000);
     //sweeper activate!!
     chassis.turnToHeading(-45,1000);
-    //chassis.moveToPoint(70,70,2000);
+    chassis.moveToPoint(70,70,2000);
     goalHolder.toggle();
     //lady brown activate to scoring position
-    chassis.moveToPoint(0,0,3000);
+    chassis.moveToPoint(0,0,3000); 
     
-
     
 }
 
 //red auton ring side
 void auton4() {
-    chassis.setPose(-32,-64.5,180);
+    chassis.setPose(-32,64.5,180);
     chassis.moveToPoint(-32, -39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(220, 1000);
     chassis.moveToPoint(-27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -199,13 +213,19 @@ void auton4() {
 
 //test program for tuning angular controller
 void auton5() {
+<<<<<<< HEAD
     chassis.setPose(0,0,0);
     chassis.moveToPoint(0,24,1234,{.forwards = false});
+=======
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
+    chassis.moveToPoint(0,24,1000);
+>>>>>>> 3612c9ef6c72d0aff0aab3ccfd330ff1c5a765ad
 }
 
 //match auton for blue goal side
 void auton6() {
-    chassis.setPose(32, 64.5, 180);
+    chassis.setPose(32,64.5,180);
     chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
     chassis.turnToHeading(40, 1000);
     chassis.moveToPoint(27, 28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
@@ -275,4 +295,19 @@ void auton7() {
     chassis.turnToHeading(-42.70884,500);
     //lady brown
     chassis.moveToPoint(0,0,5000);
+}
+
+void auton8() {
+    chassis.setPose(0, 0, 45);
+    chassis.moveToPoint(30, 30, 2000);
+}
+
+void auton9() {
+    chassis.setPose(0, 0, 0);
+    chassis.moveToPoint(0, -36, 2000,{.forwards = false});
+	
+	goalHolder.toggle();
+	I1.move_velocity(200);
+	pros::delay(5000);
+	I1.brake();
 }

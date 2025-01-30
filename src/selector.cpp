@@ -1,7 +1,4 @@
 #include "main.h"
-#include "pros/colors.hpp"
-#include "pros/screen.h"
-#include "pros/screen.hpp"
 #include <string>
 
 //run prosv5 terminal to view terminal output
@@ -17,8 +14,6 @@ class Button {
         int height;
         int x_2;
         int y_2;
-        int lastTouchX;
-        int lastTouchY;
         pros::Color color;
         std::string text;
 
@@ -62,8 +57,6 @@ class Button {
                 printf("Y: %hd", touchY);
                 return true;
             }
-            lastTouchX = touchX;
-            lastTouchY = touchY;
             return false;
         }
 };
