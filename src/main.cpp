@@ -53,11 +53,11 @@ void opcontrol() {
 		lemlib::Pose current = chassis.getPose();
 		
 		//pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
-		pros::imu_accel_s_t accel = imu.get_accel();
-    	pros::screen::print(TEXT_MEDIUM, 1, "x: %f, y: %f, z: %f", accel.x, accel.y, accel.z);
+		//pros::imu_accel_s_t accel = imu.get_accel();
+    	//pros::screen::print(TEXT_MEDIUM, 1, "x: %f, y: %f, z: %f", accel.x, accel.y, accel.z);
 
 		controller.print(0, 0, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
-		pros::screen::print(TEXT_MEDIUM, 4, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
+		//pros::screen::print(TEXT_MEDIUM, 4, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
 
 		pros::delay(10); // Run for 10 ms then update
 	}
