@@ -34,7 +34,7 @@ void competition_initialize() {}
 void autonomous() {
 	//autonSelector();
 	
-	auton9();
+	auton5();
 }
 
 //runs operator control, restarts if robot is re-enabled

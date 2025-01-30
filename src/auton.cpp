@@ -215,7 +215,7 @@ void auton4() {
 void auton5() {
     chassis.setPose(0, 0, 0);
     chassis.turnToHeading(90, 4000, {.minSpeed = 10, .earlyExitRange = 1});
-    chassis.moveToPoint(0,24,1000);
+    //chassis.moveToPoint(0,24,1000);
 }
 
 //match auton for blue goal side
