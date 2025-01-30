@@ -33,12 +33,8 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-<<<<<<< HEAD
-	auton5();
-=======
 	
-	auton9();
->>>>>>> 3612c9ef6c72d0aff0aab3ccfd330ff1c5a765ad
+	auton5();
 }
 
 //runs operator control, restarts if robot is re-enabled
