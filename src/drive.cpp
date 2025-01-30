@@ -10,8 +10,8 @@ signed char L3port = 1;
 
 pros::IMU imu (11);
 
-float trackWidth = 13.685;
-float wheelBase = 10.5;
+float trackWidth = 13;
+float wheelBase = 8.5;
 
 pros::Motor R1 (R1port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
 pros::Motor R2 (R2port, pros::v5::MotorGears::blue, pros::v5::MotorUnits::degrees);
@@ -41,27 +41,27 @@ lemlib::Drivetrain drivetrain(
 
 // lateral PID controller
 lemlib::ControllerSettings lateral_controller(
-    15, // proportional gain (kP) 15
-    0, // integral gain (kI) 0
-    3, // derivative gain (kD) 3
-    3, // anti windup 3
-    1, // small error range, in inches 1
-    100, // small error range timeout, in milliseconds 100
-    1, // large error range, in inches 3 
-    500, // large error range timeout, in milliseconds 500
+    6, // proportional gain (kP)
+    0, // integral gain (kI)
+    6, // derivative gain (kD)
+    3, // anti windup
+    1, // small error range, in inches
+    100, // small error range timeout, in milliseconds
+    1, // large error range, in inches
+    500, // large error range timeout, in milliseconds
     0 // maximum acceleration (slew)
 );
 
 // angular PID controller
 lemlib::ControllerSettings angular_controller (
-    1.7, // proportional gain (kP) 1.7
-    4, // integral gain (kI) 4
-    8.5, // derivative gain (kD) 8.5
-    3, // anti windup 3
-    1, // small error range, in degrees 1 
-    100, // small error range timeout, in milliseconds 100
-    3, // large error range, in degrees 3 
-    500, // large error range timeout, in milliseconds 500
+    2, // proportional gain (kP)
+    0, // integral gain (kI)
+    13.5, // derivative gain (kD)
+    3, // anti windup
+    1, // small error range, in degrees
+    10000, // small error range timeout, in milliseconds
+    3, // large error range, in degrees
+    10000, // large error range timeout, in milliseconds
     0 // maximum acceleration (slew) 
 );
 
@@ -75,14 +75,14 @@ lemlib::OdomSensors sensors(
 // input curve for throttle input during driver control
 lemlib::ExpoDriveCurve throttle_curve(
     32, // joystick deadband out of 127
-    30, // minimum power output needed for drivetrain to move, out of 127
+    15, // minimum power output needed for drivetrain to move, out of 127
     1.019 // expo curve gain
 );
 
 // input curve for steer input during driver control
 lemlib::ExpoDriveCurve steer_curve(
     6, // joystick deadband out of 127
-    30, // minimum power output needed for drivetrain to move, out of 127
+    15, // minimum power output needed for drivetrain to move, out of 127
     1.019 // expo curve gain
 );
 

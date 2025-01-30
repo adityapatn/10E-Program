@@ -9,11 +9,20 @@
 void initialize() {
 	chassis.calibrate();
 	rotationSensor.reset_position();
-	I1.set_brake_mode(MOTOR_BRAKE_COAST);
+
+	R1.set_brake_mode(MOTOR_BRAKE_HOLD);
+	R2.set_brake_mode(MOTOR_BRAKE_HOLD);
+	R3.set_brake_mode(MOTOR_BRAKE_HOLD);
+
+	L1.set_brake_mode(MOTOR_BRAKE_HOLD);
+	L2.set_brake_mode(MOTOR_BRAKE_HOLD);
+	L3.set_brake_mode(MOTOR_BRAKE_HOLD);
+
+	I1.set_brake_mode(MOTOR_BRAKE_HOLD);
 	C1.set_brake_mode(MOTOR_BRAKE_HOLD);
 	A1.set_brake_mode(MOTOR_BRAKE_HOLD);
-	/*pros::Rotation rotation_sensor (15); //make port negative if rotation sensor needs to reversed
-
+	
+	/*
 	pros::lcd::initialize(); // initialize brain screen
     while (true) { // infinite loop
         pros::lcd::print(1, "Rotation Sensor: %i", rotation_sensor.get_position());
@@ -33,8 +42,7 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-	
-	auton5();
+	auton8();
 }
 
 //runs operator control, restarts if robot is re-enabled
