@@ -7,6 +7,7 @@
 //The robot starting position is (32, -64.5) on a field centered at (0, 0) where each unit corresponds to one inch.
 
 //GOAL SIDE AUTON PROGRAMS
+//slot 1
 void redGoalSide() {
     chassis.setPose(32, -64.5, 180);
     chassis.moveToPoint(32, -39.5, 1000,{.forwards = false}, true);
@@ -58,6 +59,7 @@ void redGoalSide() {
     chassis.moveToPoint(0,0,3000);
 }
 
+//slot 2
 void blueGoalSide() {
     chassis.setPose(32,64.5,180);
     chassis.moveToPoint(32, 39.5, 1000,{.forwards = false}, true);
@@ -93,6 +95,7 @@ void blueGoalSide() {
 }
 
 //RING SIDE AUTON PROGRAMS
+//slot 3
 void redRingSide() {
     chassis.setPose(-32,64.5,180);
     chassis.moveToPoint(-32, -39.5, 1000,{.forwards = false}, true);
@@ -131,6 +134,7 @@ void redRingSide() {
     chassis.moveToPoint(0,0,5000);
 }
 
+//slot 4
 void blueRingSide() {
     chassis.setPose(-32,64.5,180);
     chassis.moveToPoint(-32, 39.5, 1000,{.forwards = false}, true);
@@ -169,12 +173,13 @@ void blueRingSide() {
     chassis.moveToPoint(0,0,5000);
 }
 
-// this skills auton is divided into 4 parts for the four mobile goals in 4 different corners
+//SKILLS AUTON PROGRAMS
+//slot 5
 void skillsAuton1() {
     // part 1 
     chassis.setPose(0,-66.6,0);
     C1.move_velocity(200);
-    pros::delay(1000);
+    pros::delay(1500);
     chassis.moveToPoint(0,-52,2000);
     C1.brake();
     chassis.turnToHeading(-90, 750);
@@ -197,17 +202,18 @@ void skillsAuton1() {
     C1.brake();
     I1.brake();
     goalHolder.toggle();
+    
     // part 2 
     chassis.moveToPoint(37.14,-48.5,1000);
     chassis.turnToHeading(90,750);
-    chassis.moveToPoint(-24,-50,2000,{.forwards = false, .maxSpeed = 200});
-    pros::delay(1000);
+    chassis.moveToPoint(-24,-62,2000,{.forwards = false, .maxSpeed = 200});
+    pros::delay(2000);
     goalHolder.toggle();
     chassis.turnToHeading(-90,1000);
     pros::delay(100);
     C1.move_velocity(200);
     I1.move_velocity(600);
-    chassis.moveToPoint(-49.5,-51.5,1000);
+    chassis.moveToPoint(-49.5,-65.5,1000);
     pros::delay(1500);
     chassis.moveToPoint(-64,-51.5,1000);
     chassis.turnToHeading(158,1000);
@@ -219,16 +225,17 @@ void skillsAuton1() {
     C1.brake();
     I1.brake();
     goalHolder.toggle();
+    
     //part 3
-    chassis.moveToPoint(-36.6,-47.2756,1000);
+    chassis.moveToPoint(-46.6,-47.2756,1000);
     chassis.turnToHeading(0,1000);
-    chassis.moveToPoint(-36.6,51.5,4000);
+    chassis.moveToPoint(-46.6,51.5,4000);
     chassis.turnToHeading(-130,1000);
-    chassis.moveToPoint(-27.2,59.2,1000);
+    chassis.moveToPoint(-37.2,59.2,1000);
     goalHolder.toggle();
     C1.move_velocity(600);
     I1.move_velocity(200);
-    chassis.moveToPose(-46.4,60,90,1000);
+    chassis.moveToPose(-56.4,60,90,1000);
     pros::delay(1500);
     chassis.turnToHeading(180,1000);
     chassis.moveToPoint(-46.4,49.6,1000);
