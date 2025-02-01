@@ -34,7 +34,7 @@ void competition_initialize() {}
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
 	//autonSelector();
-	auton8();
+	auton5();
 }
 
 //runs operator control, restarts if robot is re-enabled
@@ -42,13 +42,15 @@ void opcontrol() {
 	
 	while (true) {
 		pros::screen::erase();
+		
+		auton2();
 
-		arcade();
-		runIntake();
-		toggleFlipper();
-		toggleHolder();
-		runArm();
-		liftIntake();
+		//arcade();
+		//runIntake();
+		//toggleFlipper();
+		//toggleHolder();
+		//runArm();
+		//liftIntake();
 
 		lemlib::Pose current = chassis.getPose();
 		
