@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "robotics-program",
+    "project_name": "Red Ring Side",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -265,7 +265,7 @@
     },
     "upload_options": {
       "description": "Version 1.0",
-      "icon": "planet",
+      "icon": "clawbot",
       "slot": 1
     },
     "use_early_access": false
