@@ -41,21 +41,22 @@ void auton2() {
     chassis.setPose(0,-66.6,0);
     C1.move_velocity(200);
     pros::delay(1000);
-    chassis.moveToPoint(0,-48.5,2000);
+    chassis.moveToPoint(0,-52,2000);
     C1.brake();
     chassis.turnToHeading(-90, 750);
-    chassis.moveToPoint(16,-48.5,2000, {.forwards = false, .maxSpeed = 200});
-    pros::delay(500);
+    chassis.moveToPoint(27,-52,2000, {.forwards = false, .maxSpeed = 80});
+    pros::delay(1000);
     goalHolder.toggle();
+    pros::delay(1000);
     chassis.turnToHeading(90,1000);
     I1.move_velocity(600);
-    chassis.moveToPoint(25,-48.5,1000);
+    chassis.moveToPoint(50,-50,1000);
     C1.move_velocity(200);
     pros::delay(2000);
     chassis.moveToPoint(56.6,-48.5, 1000);
     pros::delay(2000);
     chassis.turnToHeading(-150,1000);
-    chassis.moveToPoint(51.5,-57.6,500);
+    chassis.moveToPoint(63.5,-57.6,500);
     pros::delay(2000);
     chassis.turnToHeading(-58,1000);
     chassis.moveToPoint(66.2,-66.66, 1500, {.forwards = false});
@@ -65,18 +66,19 @@ void auton2() {
     // part 2 
     chassis.moveToPoint(37.14,-48.5,1000);
     chassis.turnToHeading(90,750);
-    chassis.moveToPoint(-17.2,-48.5,2000,{.forwards = false});
+    chassis.moveToPoint(-24,-50,2000,{.forwards = false, .maxSpeed = 200});
+    pros::delay(1000);
     goalHolder.toggle();
     chassis.turnToHeading(-90,1000);
     pros::delay(100);
     C1.move_velocity(200);
     I1.move_velocity(600);
-    chassis.moveToPoint(-42.5,-48.5,1000);
+    chassis.moveToPoint(-49.5,-51.5,1000);
     pros::delay(1500);
-    chassis.moveToPoint(-55.8,-48.5,1000);
-    pros::delay(1500);
+    chassis.moveToPoint(-64,-51.5,1000);
     chassis.turnToHeading(158,1000);
-    chassis.moveToPoint(-52.1,-57.44,1000);
+    pros::delay(1500);
+    chassis.moveToPoint(-59.1,-61.44,1000);
     pros::delay(1500);
     chassis.turnToHeading(-58.6,1000);
     chassis.moveToPoint(-66.75,-66.36,1000,{.forwards = false});
@@ -211,11 +213,11 @@ void auton4() {
     chassis.moveToPoint(0,0,5000);
 }
 
+
 //test program for tuning angular controller
 void auton5() {
     chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(90, 20000);
-    //chassis.moveToPoint(0,24,1000);
+    chassis.moveToPose(0,24,0,1000);
 }
 
 //match auton for blue goal side
