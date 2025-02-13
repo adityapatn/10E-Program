@@ -1,7 +1,7 @@
 #include "main.h"
 
 pros::adi::Pneumatics goalHolder ('b', false);
-pros::adi::Pneumatics goalFlipper ('f', false);
+pros::adi::Pneumatics goalFlipper ('a', false);
 pros::adi::Pneumatics intakeLifter ('c', true);
 
 void toggleHolder() {
