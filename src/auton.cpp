@@ -246,26 +246,106 @@ void skillsAuton1() {
     chassis.turnToHeading(0,1000);
     I1.brake();
     chassis.moveToPoint(-51.6,20.2,4000);
-    chassis.turnToHeading(-146,1000);
+    chassis.turnToHeading(-151,1000);
     pros::delay(5000);
-    chassis.moveToPoint(0,55.2,10000, {.forwards = false, .maxSpeed = 100});
+    chassis.moveToPoint(-28.4233,58.77,10000, {.forwards = false, .maxSpeed = 100});
     pros::delay(1000);
-    chassis.turnToHeading(180,1000);
-    
-    
-    /*chassis.moveToPose(-56.4,60,90,1000);
-    pros::delay(1500);
-    chassis.turnToHeading(180,1000);
-    chassis.moveToPoint(-46.4,49.6,1000);
-    pros::delay(1500);
-    chassis.turnToHeading(-90,1000);
-    chassis.moveToPoint(-57.5,49.6,500);   
-    pros::delay(1500);
-    chassis.turnToHeading(150,1000);
-    chassis.moveToPoint(-66.7,66.66,1000,{.forwards = false});*/
+    goalHolder.toggle();
+    chassis.turnToHeading(100,1000);
+    chassis.moveToPoint(-66.4,65.4,2000,{.forwards = false});
+    C1.move_velocity(200);
+    I1.move_velocity(600);
+    pros::delay(2000);
     C1.brake();
     I1.brake();
+    goalHolder.toggle();
+}
 
+void skillsAuton2() {
+    // work in progress
+    chassis.setPose(0,-66.6,0);
+    C1.move_velocity(200);
+    pros::delay(500);
+    chassis.moveToPoint(0,-54,2000);
+    C1.brake();
+    chassis.turnToHeading(-90, 750);
+    chassis.moveToPoint(20,-48.5,2000, {.forwards = false, .maxSpeed = 60});
+    pros::delay(1000);
+    goalHolder.toggle();
+    pros::delay(1000);
+    chassis.turnToHeading(0,1000);
+    chassis.moveToPoint(24,-27.5,1000);
+    chassis.turnToHeading(53,1000);
+    chassis.moveToPoint(50.5,18.399,2000);
+    chassis.turnToHeading(0,1000);
+    pros::delay(500);
+    chassis.turnToHeading(-5,500);
+    I1.brake();
+    C1.brake();
+    chassis.moveToPoint(48.32,43.3,1000);
+    I1.move_velocity(200);
+    pros::delay(1000);
+    C1.move_velocity(600);
+    pros::delay(500);
+    I1.brake();
+    C1.brake();
+    chassis.turnToHeading(180,1000);
+    chassis.moveToPoint(48.32,0,2000);
+    ///Lb catching position
+    C1.move_velocity(600);
+    chassis.turnToHeading(90,1000);
+    chassis.moveToPoint(58,0,1000);
+    I1.move_velocity(200);
+    chassis.moveToPoint(66,0,1000);
+    C1.brake();
+    ///LB scores
+    pros::delay(1000);
+    ///LB Catching 
+    C1.move_velocity(600);
+    pros::delay(1000);
+    I1.brake();
+    pros::delay(1000);
+    C1.brake();
+    ///LB scores
+    chassis.moveToPoint(48.32,0,1000, {.forwards = false});
+    pros::delay(100);
+    chassis.turnToHeading(180,1000);
+    C1.move_velocity(600);
+    I1.move_velocity(200);
+    chassis.moveToPoint(48.32,-21.7,1000,{.maxSpeed = 200 });
+    pros::delay(500);
+    chassis.moveToPoint(48.32,-45.7,3000,{.maxSpeed = 200 });
+    pros::delay(500);
+    chassis.moveToPoint(48.32,-63.7,3000,{.maxSpeed = 200 });
+    pros::delay(500);
+    chassis.turnToHeading(50,1000);
+    chassis.moveToPoint(56.746,-50.6,2000,{.maxSpeed = 200 });
+    pros::delay(500);
+    chassis.turnToHeading(-30,1000);
+    chassis.moveToPoint(67.246,-68.78653,2000,{.forwards = false});
+    goalHolder.toggle();
+
+    chassis.moveToPose(37.14,-48.5,90,1000);
+    pros::delay(2000);
+    chassis.turnToHeading(0,750);
+    pros::delay(1000);
+    chassis.turnToHeading(90,1000);
+    pros::delay(500);
+    chassis.moveToPoint(-17,-58,4000,{.forwards = false, .maxSpeed = 80});
+    pros::delay(500);
+    chassis.moveToPoint(-24,-58,4000,{.forwards = false, .maxSpeed = 30});
+    pros::delay(1000);
+    goalHolder.toggle();
+    pros::delay(1000);
+    chassis.turnToHeading(0,1000);
+    I1.move_velocity(200);
+    C1.move_velocity(600);
+    chassis.moveToPoint(-24,-27.6,1000);
+    pros::delay(500);
+    chassis.turnToHeading(-30,1000);
+    chassis.moveToPoint(-48.5,14.83,2000);
+    chassis.turnToHeading(0,1000);
+    
 }
 
 void lateralPIDTuning() {
