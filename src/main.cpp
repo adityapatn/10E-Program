@@ -10,13 +10,13 @@ void initialize() {
 	chassis.calibrate();
 	rotationSensor.reset_position();
 
-	R1.set_brake_mode(MOTOR_BRAKE_HOLD);
-	R2.set_brake_mode(MOTOR_BRAKE_HOLD);
-	R3.set_brake_mode(MOTOR_BRAKE_HOLD);
+	R1.set_brake_mode(MOTOR_BRAKE_COAST);
+	R2.set_brake_mode(MOTOR_BRAKE_COAST);
+	R3.set_brake_mode(MOTOR_BRAKE_COAST);
 
-	L1.set_brake_mode(MOTOR_BRAKE_HOLD);
-	L2.set_brake_mode(MOTOR_BRAKE_HOLD);
-	L3.set_brake_mode(MOTOR_BRAKE_HOLD);
+	L1.set_brake_mode(MOTOR_BRAKE_COAST);
+	L2.set_brake_mode(MOTOR_BRAKE_COAST);
+	L3.set_brake_mode(MOTOR_BRAKE_COAST);
 
 	I1.set_brake_mode(MOTOR_BRAKE_HOLD);
 	C1.set_brake_mode(MOTOR_BRAKE_HOLD);
