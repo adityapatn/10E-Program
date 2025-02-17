@@ -244,11 +244,13 @@ void skillsAuton1() {
     I1.move_velocity(600);
     chassis.moveToPoint(-51.6,-29.5,1000);
     chassis.turnToHeading(0,1000);
+    C1.move_velocity(600);
+    pros::delay(400);
     I1.brake();
+    C1.brake();
     chassis.moveToPoint(-51.6,20.2,4000);
-    chassis.turnToHeading(-151,1000);
-    pros::delay(5000);
-    chassis.moveToPoint(-28.4233,58.77,10000, {.forwards = false, .maxSpeed = 100});
+    chassis.moveToPose(-28.4233,58.77,-150,10000, {.forwards = false, .maxSpeed = 100});
+    pros::delay(2000);
     pros::delay(1000);
     goalHolder.toggle();
     chassis.turnToHeading(100,1000);
@@ -273,6 +275,8 @@ void skillsAuton2() {
     pros::delay(1000);
     goalHolder.toggle();
     pros::delay(1000);
+    I1.move_velocity(200);
+    C1.move_velocity(600);
     chassis.turnToHeading(0,1000);
     chassis.moveToPoint(24,-27.5,1000);
     chassis.turnToHeading(53,1000);
@@ -345,7 +349,10 @@ void skillsAuton2() {
     chassis.turnToHeading(-30,1000);
     chassis.moveToPoint(-48.5,14.83,2000);
     chassis.turnToHeading(0,1000);
-    
+    chassis.moveToPose(-48.5,45.33,0,2000);
+    pros::delay(500);
+    I1.brake();
+    C1.brake();
 }
 
 void lateralPIDTuning() {
