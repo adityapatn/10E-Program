@@ -24,8 +24,8 @@ void runIntake() {
 int target = 0; //the target rotation sensor position, in ticks (0.088 degrees per tick, 11.364 ticks per degree)
 int margin = 1000; //the margin of error allowable, in ticks, where the arm motor will not try to approach the target further
 int pos1 = 0;
-int pos2 = 2800;
-int pos3 = 12600;
+int pos2 = -2800;
+int pos3 = -12600;
 
 //two-button arm movement
 void runArm() {
