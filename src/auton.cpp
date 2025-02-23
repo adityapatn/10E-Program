@@ -18,7 +18,7 @@ void redGoalSide() {
     C1.move_velocity(200);
     pros::delay(1000);
     C1.brake();
-    /*chassis.turnToHeading(80, 500);
+    chassis.turnToHeading(80, 500);
     chassis.moveToPoint(50, -36, 1000);
     pros::delay(1000);
     I1.move_velocity(600);
@@ -26,7 +26,11 @@ void redGoalSide() {
     pros::delay(1500);
     I1.brake();
     C1.brake();
-    chassis.moveToPose(25, -25, 90, 2000, {.forwards = false}, true);
+    chassis.moveToPoint(27, -28.3, 1000,{.forwards = false, .maxSpeed = 80}, true);
+    chassis.turnToHeading(0,2000);
+    pros::delay(1000);
+
+    /*chassis.moveToPose(25, -25, 90, 2000, {.forwards = false}, true);
     goalHolder.toggle();
     
     chassis.turnToHeading(180, 500);
@@ -208,6 +212,10 @@ void skillsAuton1() {
     C1.brake();
     I1.brake();
     goalHolder.toggle();
+    pros::delay(500);
+    C1.move_velocity(-600);
+    pros::delay(500);
+    C1.brake();
     // WORKING 
     // part 2 
     chassis.moveToPose(37.14,-48.5,90,1000);
@@ -218,7 +226,7 @@ void skillsAuton1() {
     pros::delay(500);
     chassis.moveToPoint(-17,-56,4000,{.forwards = false, .maxSpeed = 80});
     pros::delay(500);
-    chassis.moveToPoint(-24,-56,4000,{.forwards = false, .maxSpeed = 30});
+    chassis.moveToPoint(-25,-56,4000,{.forwards = false, .maxSpeed = 30});
     pros::delay(1000);
     goalHolder.toggle();
     pros::delay(1000);
@@ -226,14 +234,14 @@ void skillsAuton1() {
     pros::delay(1000);
     C1.move_velocity(200);
     I1.move_velocity(600);
-    chassis.moveToPoint(-51.8,-55,1000);
+    chassis.moveToPoint(-52.8,-54,1000);
     pros::delay(2000);
     chassis.turnToHeading(-90,1000);
     chassis.moveToPoint(-56.2,-55,1000);
     pros::delay(1000);
     chassis.turnToHeading(158,1000);
     pros::delay(1500);
-    chassis.moveToPoint(-52.6,-69,1000);
+    chassis.moveToPoint(-51.6,-70,1000);
     pros::delay(100);
     chassis.turnToHeading(90,1000);
     chassis.moveToPoint(-66.25,-76.44,1000,{.forwards = false});
@@ -241,6 +249,10 @@ void skillsAuton1() {
     C1.brake();
     I1.brake();
     goalHolder.toggle();
+    pros::delay(500);
+    C1.move_velocity(-600);
+    pros::delay(500);
+    C1.brake();
     
     //part 3
     I1.move_velocity(600);
@@ -253,8 +265,8 @@ void skillsAuton1() {
     chassis.moveToPoint(-51.6,20.2,4000);
     chassis.turnToHeading(-150, 1000);
     pros::delay(1000);
-    chassis.moveToPoint(-37.4233,56.77,2000, {.forwards = false, .maxSpeed = 100});pros::delay(200);
-    pros::delay(500);
+    chassis.moveToPoint(-37.4233,56.77,3000, {.forwards = false, .maxSpeed = 100});pros::delay(200);
+    pros::delay(1000);
     goalHolder.toggle();
     C1.move_velocity(600);
     I1.move_velocity(200);
@@ -269,6 +281,9 @@ void skillsAuton1() {
     pros::delay(400);
     I1.brake();
     C1.brake();
+    chassis.turnToHeading(90,2000);
+    chassis.moveToPoint(-66.2,66.66,2000,{.forwards = false, .maxSpeed = 200});
+    goalHolder.toggle();
 }
 
 void skillsAuton2() {
