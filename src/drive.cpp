@@ -41,7 +41,7 @@ lemlib::Drivetrain drivetrain(
 
 // lateral PID controller
 lemlib::ControllerSettings lateral_controller(
-    10, // proportional gain (kP)
+    7.5, // proportional gain (kP)
     0, // integral gain (kI)
     3, // derivative gain (kD)
     3, // anti windup
@@ -101,3 +101,5 @@ void arcade() {
 					0.75 // slightly prioritize steering
 	);
 }
+
+
