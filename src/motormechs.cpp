@@ -28,7 +28,7 @@ int pos2 = -2000;
 int pos3 = -21650;
 int pos4 = -7590;
 
-//two-button arm movement
+//four-button arm movement
 void runArm() {
 	int position = rotationSensor.get_position();
 	pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", position);

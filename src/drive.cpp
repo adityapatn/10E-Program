@@ -90,7 +90,6 @@ lemlib::ExpoDriveCurve steer_curve(
 lemlib::Chassis chassis (drivetrain, lateral_controller, angular_controller, sensors, &throttle_curve, &steer_curve);
 
 void arcade() {
-
 	int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 	int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     //pros::screen::print(TEXT_MEDIUM, 2, "Right X: %d", rightX);
@@ -101,5 +100,3 @@ void arcade() {
 					0.75 // slightly prioritize steering
 	);
 }
-
-
