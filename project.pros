@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Red Goal ",
+    "project_name": "Hard skills",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -265,8 +265,8 @@
     },
     "upload_options": {
       "description": "Version 1.0",
-      "icon": "alien",
-      "slot": 2
+      "icon": "pizza",
+      "slot": 6
     },
     "use_early_access": false
   }

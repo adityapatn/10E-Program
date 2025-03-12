@@ -4,5 +4,8 @@ extern void redRingSide();
 extern void blueRingSide();
 extern void skillsAuton1();
 extern void skillsAuton2();
+extern void hardCodedMove(int);
+extern void hardAuto();
+extern void right(int);
 extern void lateralPIDTuning();
 extern void angularPIDTuning();

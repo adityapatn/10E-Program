@@ -377,6 +377,80 @@ void skillsAuton2() {
     I1.brake();
     C1.brake();
 }
+void hardCodedMove(int power){ 
+    //if power is greater then 0 then move forward otherwise brake
+    if (power != 0){
+        //do what the brake is doing but here with ".move_velocity(power)" (intertwining)
+        R1.move_velocity(power);
+        L1.move_velocity(power);
+        R2.move_velocity(power);
+        L2.move_velocity(power);
+        R3.move_velocity(power);
+        L3.move_velocity(power);
+    } else {
+        R1.brake();
+        L1.brake();
+        R2.brake();
+        L2.brake();
+        R3.brake();
+        L3.brake();
+    }
+    //ty ai
+}
+void right(int ms){
+    R1.move_velocity(-400);
+    L1.move_velocity(400);
+    R2.move_velocity(-400);
+    L2.move_velocity(400);
+    R3.move_velocity(-400);
+    L3.move_velocity(400);
+    pros::delay(ms);
+    //brake r,l 1-3 but make r1 then l1 then r2 brake
+    R1.brake();
+    L1.brake();
+    R2.brake();
+    L2.brake();
+    R3.brake();
+    L3.brake();
+    //ty ai
+}
+void hardAuto(){
+    R1.set_brake_mode(MOTOR_BRAKE_BRAKE);
+	R2.set_brake_mode(MOTOR_BRAKE_BRAKE);
+	R3.set_brake_mode(MOTOR_BRAKE_BRAKE);
+	L1.set_brake_mode(MOTOR_BRAKE_BRAKE);
+	L2.set_brake_mode(MOTOR_BRAKE_BRAKE);
+	L3.set_brake_mode(MOTOR_BRAKE_BRAKE);
+    //set motors to brake for obvi reasons
+
+    C1.move_voltage(12000);
+    pros::delay(400);
+    C1.brake();
+    hardCodedMove(600);
+    pros::delay(350);
+    hardCodedMove(0);
+    pros::delay(150);
+    right(385);
+    pros::delay(150);
+    hardCodedMove(-400);
+    pros::delay(400);
+    hardCodedMove(-200);
+    pros::delay(350);
+    hardCodedMove(0);
+    pros::delay(150);
+    goalHolder.toggle();
+    right(450);
+    pros::delay(150);
+    I1.move_voltage(-12000);
+    C1.move_voltage(12000);
+    hardCodedMove(400);
+    pros::delay(1500);
+    hardCodedMove(0);
+    I1.brake();
+    pros::delay(250);
+    C1.brake();
+}
+
 
 void lateralPIDTuning() {
     chassis.setPose(0, 0, 0);
