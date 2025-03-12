@@ -33,7 +33,7 @@ void competition_initialize() {}
 
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
-	hardAuto();
+	lateralPIDTuning();
 }
 
 //runs operator control, restarts if robot is re-enabled
