@@ -35,80 +35,26 @@ void runArm() {
 
 	//setting the target based on controller input
 	if (controller.get_digital_new_press(DIGITAL_DOWN)) {
-
 		target = pos1;
 	}
 
 	if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
-
 		target = pos2;
 	}
 
 	if (controller.get_digital_new_press(DIGITAL_Y)) {
-	
 		target = pos3;
-		
 	}
 	if (controller.get_digital_new_press(DIGITAL_A)) {
-	
 		target = pos4;
-		
 	}
 	
 	if (position > target - margin && position < target + margin) {
 		//we are within the acceptable range, do nothing
 		A1.brake();
-	} else if (rotationSensor.get_position() < target) {
-		//we need to move upward
-		A1.move_velocity(abs(rotationSensor.get_position()-target)*-0.025);
-	} else {
-		//we know we need to move downward
-		A1.move_velocity(abs(rotationSensor.get_position()-target)*0.025);
+	} else { //we need to move toward the target
+		int error = target - position; //positive when the target is in front (forward), negative when the target is behind (backward)
+		int kP = 0.025;
+		A1.move_velocity(error * kP);
 	}
 }
-
-/*
-//Manual arm movement
-void runArm() {
-	if (controller.get_digital(DIGITAL_UP)) {
-		A1.move_velocity(50); // This is 600 because it's a 600rpm motor
-	}
-	else if (controller.get_digital(DIGITAL_DOWN)) {
-		A1.move_velocity(-50);
-	}
-	else {
-		A1.brake();
-	}
-}
-*/
-
-/*
-//Three-button arm movement
-void runArm() {
-	pros::screen::print(TEXT_MEDIUM, 5, "Position: %d Ticks \n", rotationSensor.get_position());
-
-	//setting the target based on controller input
-	if (controller.get_digital_new_press(DIGITAL_DOWN)) {
-		target = 0;
-	}
-	if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
-		target = 2800;
-	}
-	if (controller.get_digital_new_press(DIGITAL_Y)) {
-		target = 12600;
-	}
-
-	//moving the descore motor based on target and position
-	if (rotationSensor.get_position() > target - margin && rotationSensor.get_position() < target + margin) {
-		//we are within the acceptable range, do nothing
-		A1.brake();
-	} else if (rotationSensor.get_position() < target) {
-		//we need to move upward
-		A1.move_velocity(50);
-		
-	} else {
-		//we know we need to move downward
-		A1.move_velocity(-50);
-	}
-}
-*/
