@@ -38,16 +38,16 @@ void autonomous() {
 
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
-	skillsAuton1();
-	while (true) {
+	hardAuto();
+	/*while (true) {
 		pros::screen::erase();
 		
-		//arcade();
-		//runIntake();
-		//toggleFlipper();
-		//toggleHolder();
-		//runArm();
-		//liftIntake();
+		arcade();
+		runIntake();
+		toggleFlipper();
+		toggleHolder();
+		runArm();
+		liftIntake();
 
 		lemlib::Pose current = chassis.getPose();
 		
@@ -58,5 +58,5 @@ void opcontrol() {
 		controller.print(0, 0, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
 
 		pros::delay(10); // Run for 10 ms then update
-	}
+	}*/
 }
