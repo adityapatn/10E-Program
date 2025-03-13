@@ -8,11 +8,11 @@ pros::Rotation rotationSensor (18); //the rotation sensor connected to the 36-to
 
 void runIntake() {
 	if (controller.get_digital(DIGITAL_R1)) {
-		I1.move_velocity(-200); // This is 600 because it's a 600rpm motor
+		I1.move_velocity(200); // This is 600 because it's a 600rpm motor
 		C1.move_velocity(200);
 	}
 	else if (controller.get_digital(DIGITAL_L1)) {
-		I1.move_velocity(200);
+		I1.move_velocity(-200);
 		C1.move_velocity(-200);
 	}
 	else {
