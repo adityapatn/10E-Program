@@ -33,13 +33,13 @@ void competition_initialize() {}
 
 //runs autonomous in its own task, restarts if robot is re-enabled
 void autonomous() {
-	lateralPIDTuning();
+	skillsAuton2();
 }
 
 //runs operator control, restarts if robot is re-enabled
 void opcontrol() {
-	hardAuto();
-	/*while (true) {
+	
+	while (true) {
 		pros::screen::erase();
 		
 		arcade();
@@ -58,5 +58,6 @@ void opcontrol() {
 		controller.print(0, 0, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
 
 		pros::delay(10); // Run for 10 ms then update
-	}*/
+	
+	}
 }
