@@ -451,7 +451,6 @@ void hardAuto(){
     C1.brake();
 }
 
-
 void lateralPIDTuning() {
     chassis.setPose(0, 0, 0);
     chassis.moveToPose(0,24, 0, 2000);
@@ -468,4 +467,3 @@ void angularPIDTuning() {
     chassis.turnToHeading(360, 20000);
     pros::delay(200);
 }
-

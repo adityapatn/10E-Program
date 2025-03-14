@@ -53,7 +53,7 @@ void opcontrol() {
 		
 		//pros::screen::print(TEXT_MEDIUM, 1, "X: %f Y: %f T: %f", current.x, current.y, current.theta);
 
-		//pros::screen::print(TEXT_MEDIUM, 4, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
+		pros::screen::print(TEXT_MEDIUM, 4, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
 
 		controller.print(0, 0, "X: %0.0f Y: %0.0f T: %0.0f", current.x, current.y, current.theta);
 
